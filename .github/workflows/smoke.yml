@@ -1,0 +1,24 @@
+name: Temporary FastAPI validation
+on:
+  push:
+    branches: [verify-finroute]
+    paths: ['.github/workflows/smoke.yml','smoke_cloud.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          grep -v '^torch==' requirements.txt > /tmp/cpu.txt
+          python -m pip install -r /tmp/cpu.txt -r requirements-api.txt
+      - run: python smoke_cloud.py
