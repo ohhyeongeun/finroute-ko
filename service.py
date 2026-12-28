@@ -23,9 +23,9 @@ def load():
         return VllmRouter()
     if backend != "torch":
         raise ValueError("unknown engine")
-    from predict_v3 import GuardedRouter
+    from runtime_router import LiveRouter
 
-    return GuardedRouter()
+    return LiveRouter()
 
 
 def create(factory=load):
