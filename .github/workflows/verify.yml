@@ -1,0 +1,45 @@
+name: CPU verification
+on:
+  push:
+    branches: [verify-finroute]
+    paths: ['.github/workflows/verify.yml','distributed.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      OMP_NUM_THREADS: '2'
+      DS_BUILD_OPS: '0'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          grep -v '^torch==' requirements.txt > /tmp/cpu.txt
+          python -m pip install -r /tmp/cpu.txt -r requirements-api.txt
+          python -m unittest
+      - name: Generate frozen features
+        run: |
+          python - <<'PY'
+          from backbone import Backbone,REV,torch
+          from pairs import groups
+          n=Backbone()
+          ds=groups()[0]
+          parts=[n.features([s for s,_ in ds[i:i+16]]) for i in range(0,len(ds),16)]
+          x,h=map(torch.cat,zip(*parts))
+          torch.save((REV,ds,x,h,n.scale.clone(),n.head,n.eps),'fp.pt')
+          PY
+      - name: FSDP
+        run: torchrun --standalone --nproc-per-node=2 distributed.py
+      - name: ZeRO
+        if: always()
+        run: |
+          test -f fp.pt
+          python -m pip install deepspeed
+          torchrun --standalone --nproc-per-node=2 distributed.py --engine deepspeed
