@@ -11,7 +11,7 @@
 | [v0.7 통합 평가](V07.md) | 한국어 18문항, 금융 50건, 대조 30건 |
 | [v1.0 학습·배포](V10.md) | 재학습, 검증, 로컬 모델 교체 및 복구, 지표 |
 
-GPU QLoRA·vLLM·DeepSpeed와 FSDP는 실행 검증이 남았다. 아래는 초기 버전과 재현 기록이다.
+[후속 검증 기록](VERIFY.md)에서 CPU FSDP·DeepSpeed ZeRO-2, NF4 한 단계 학습 및 원격 HTTP 검사를 확인할 수 있다. GPU QLoRA와 vLLM 실행 및 상시 배포는 미검증이다. 아래는 초기 버전과 재현 기록이다.
 
 > **[v0.3 위험 분류기와 SFT·DPO 비교](V03.md)** · [결과표와 실패 사례](V03-results.md) · CPU NF4 양자화 실험
 
