@@ -12,11 +12,13 @@ import torch
 from backbone import REV, Backbone, logits
 from challenge import cases
 from confirm import confirm_cases
+from confirm2 import confirm2_cases
 from corpus import data
+from denial import DENIAL
 from experiment import Adapter
 from followup_eval import texts as followup_texts
 from general import ITEMS, prompts
-from pairs import groups
+from pairs import flatten, groups
 from scenarios import RISK, norm, rows
 from train_v3 import risk_model
 
@@ -60,7 +62,8 @@ def reserved():
     texts += [s for split in data() for s, _ in split]
     texts += [s for _, s, _, _ in cases()]
     texts += followup_texts()
-    texts += [s for _, s, _, _ in confirm_cases()]
+    texts += [s for _, s, _, _ in (*confirm_cases(), *confirm2_cases())]
+    texts += [s for s, _ in flatten(DENIAL)]
     return set(map(norm, texts))
 
 
