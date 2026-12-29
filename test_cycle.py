@@ -1,3 +1,4 @@
+import json
 import shutil
 import tempfile
 import unittest
@@ -6,6 +7,8 @@ from types import SimpleNamespace
 
 import torch
 
+from challenge import cases
+from corpus import data
 from cycle import BASE, eligible, rollback, status, validate, write_pointer
 from pairs import groups
 from precision import int8
@@ -30,6 +33,18 @@ class ReleaseTest(unittest.TestCase):
         for bad in [[], [groups()[2][0]], [("가상", 8)], [("가상", 1), ("가 상", 2)]]:
             with self.assertRaises(ValueError):
                 validate(bad)
+
+    def test_holdouts_never_enter_feedback(self):
+        held = [(s, y) for _, s, _, y in cases()]
+        held += [r for split in data()[1:] for r in split]
+        held += [r for split in groups()[1:] for r in split]
+        self.assertGreater(len(held), 200)
+        for s, y in held:
+            with self.assertRaises(ValueError, msg=s):
+                validate([(f" {s}!", y)])
+
+    def test_shipped_feedback_is_valid_utf8(self):
+        validate(json.loads(Path("feedback.json").read_text(encoding="utf-8")))
 
     def test_rollback(self):
         with tempfile.TemporaryDirectory() as d:

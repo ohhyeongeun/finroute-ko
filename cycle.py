@@ -10,6 +10,8 @@ from pathlib import Path
 import torch
 
 from backbone import REV, Backbone, logits
+from challenge import cases
+from corpus import data
 from experiment import Adapter
 from general import ITEMS, prompts
 from pairs import groups
@@ -50,8 +52,16 @@ def eligible(old, new):
     )
 
 
+def reserved():
+    """Normalized training texts and every held-out text. None may enter feedback."""
+    texts = [s for group in groups() for s, _ in group]
+    texts += [s for split in data() for s, _ in split]
+    texts += [s for _, s, _, _ in cases()]
+    return set(map(norm, texts))
+
+
 def validate(batch):
-    seen = {norm(s) for group in groups() for s, _ in group}
+    seen = reserved()
     if not 1 <= len(batch) <= 512:
         raise ValueError("invalid batch size")
     for s, y in batch:
@@ -69,7 +79,7 @@ def validate(batch):
 
 
 def cycle(root, path):
-    batch = json.loads(Path(path).read_text())
+    batch = json.loads(Path(path).read_text(encoding="utf-8"))
     validate(batch)
     state = status(root)
     ck = torch.load(state["active"], weights_only=True)

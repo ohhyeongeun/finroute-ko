@@ -55,5 +55,5 @@ if __name__ == "__main__":
         results[mode] = measure(mode)
         print(mode, results[mode], flush=True)
         gc.collect()
-    with open("precision.json", "w") as f:
+    with open("precision.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)

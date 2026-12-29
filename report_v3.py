@@ -61,5 +61,5 @@ def render(result):
 
 
 if __name__ == "__main__":
-    with open("v3.json") as f:
+    with open("v3.json", encoding="utf-8") as f:
         print(render(json.load(f)), end="")
