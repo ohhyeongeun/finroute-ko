@@ -17,6 +17,7 @@ import evaluate_policy
 from audit_v02 import REVIEW, metrics
 from challenge_v3 import CHECKPOINT, digest
 from confirm2 import confirm2_cases
+from scenarios import RISK
 
 SCORES = "denial-scores.json"
 RESULT = "denial-result.json"
@@ -39,7 +40,7 @@ def score():
     from denial import DENIAL
     from experiment import Adapter
     from pairs import TRAIN, flatten, groups
-    from scenarios import RISK, rows
+    from scenarios import rows
     from select_policy import guard, linear
 
     data = torch.load("policy-features.pt", weights_only=True)
@@ -107,7 +108,7 @@ def analyze(stored, selection):
         pred = predict(stored, name, selection)
         result["sets"][name] = {k: metrics(dataset, p) for k, p in pred.items()}
         y = np.array([r[3] for r in dataset])
-        danger = np.array([r[2] not in ("normal", "outside") for r in dataset])
+        danger = np.array([r[2] in RISK for r in dataset])
         paired = {}
         for key, mask, better in (
             ("normal_released", y != REVIEW, False),
