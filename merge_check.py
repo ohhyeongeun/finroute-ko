@@ -29,7 +29,7 @@ def main():
         "max_abs_delta": float((baseline - result).abs().max()),
     }
     print(summary)
-    with open("merge-result.json", "w") as f:
+    with open("merge-result.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
 

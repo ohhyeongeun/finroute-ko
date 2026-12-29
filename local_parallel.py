@@ -50,7 +50,7 @@ if __name__ == "__main__":
         torch.testing.assert_close(buf[0], buf[1], rtol=0, atol=0)
         p.detach().copy_(buf[0])
     torch.save(m.state_dict(), "local-parallel.pt")
-    with open("local-result.json", "w") as f:
+    with open("local-result.json", "w", encoding="utf-8") as f:
         json.dump(
             {"replicas": 2, "equal": True, "losses": losses.mean(0).tolist()},
             f,

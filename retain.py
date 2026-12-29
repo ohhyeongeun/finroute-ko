@@ -65,7 +65,7 @@ def main():
             report[f"{seed}-{weight}"] = assess(m)
     for key, row in report.items():
         print(key, {k: (v["hits"], v["unique"]) for k, v in row.items()})
-    with open("retention-check.json", "w") as f:
+    with open("retention-check.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=1)
 
 

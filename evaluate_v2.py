@@ -77,9 +77,9 @@ def main():
                 linear(train + [(a["text"], a["label"]) for a in generate()])
             ),
         }
-    with open("scores.json") as f:
+    with open("scores.json", encoding="utf-8") as f:
         result["lora"] = evaluate(json.load(f))
-    with open("benchmark.json", "w") as f:
+    with open("benchmark.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     for k, r in result.items():
         print(k, {a: b for a, b in r.items() if a != "cases"})

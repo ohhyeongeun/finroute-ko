@@ -86,7 +86,7 @@ def main():
                 "n": len(y),
                 "pred": p,
             }
-    with open("retention.json", "w") as f:
+    with open("retention.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
     print(report)
 

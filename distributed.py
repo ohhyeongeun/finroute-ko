@@ -83,7 +83,7 @@ def main():
                 "samples": len(train),
                 "losses": losses,
             }
-            with open("dist-result.json", "w") as f:
+            with open("dist-result.json", "w", encoding="utf-8") as f:
                 json.dump(report, f, indent=2)
             print(report)
     finally:
