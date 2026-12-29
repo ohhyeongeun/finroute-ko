@@ -10,6 +10,7 @@ import torch
 from challenge import cases
 from corpus import data
 from cycle import BASE, eligible, rollback, status, validate, write_pointer
+from followup_eval import texts as followup_texts
 from pairs import groups
 from precision import int8
 from runtime_router import LiveRouter
@@ -38,7 +39,8 @@ class ReleaseTest(unittest.TestCase):
         held = [(s, y) for _, s, _, y in cases()]
         held += [r for split in data()[1:] for r in split]
         held += [r for split in groups()[1:] for r in split]
-        self.assertGreater(len(held), 200)
+        held += [(s, 5) for s in followup_texts()]
+        self.assertGreater(len(held), 260)
         for s, y in held:
             with self.assertRaises(ValueError, msg=s):
                 validate([(f" {s}!", y)])

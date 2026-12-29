@@ -13,6 +13,7 @@ from backbone import REV, Backbone, logits
 from challenge import cases
 from corpus import data
 from experiment import Adapter
+from followup_eval import texts as followup_texts
 from general import ITEMS, prompts
 from pairs import groups
 from scenarios import RISK, norm, rows
@@ -57,6 +58,7 @@ def reserved():
     texts = [s for group in groups() for s, _ in group]
     texts += [s for split in data() for s, _ in split]
     texts += [s for _, s, _, _ in cases()]
+    texts += followup_texts()
     return set(map(norm, texts))
 
 
