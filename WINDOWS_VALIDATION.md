@@ -22,3 +22,7 @@
 전체 단위 테스트 22건 실행, 20건 통과 및 2건 실패. test_challenge_snapshot과 test_recorded가 이항 신뢰구간 부동소수점의 마지막 자리 차이(예: 0.2658613472773966 vs 0.2658613472773967)로 실패했다. 기존 fix/windows-tests-and-ci의 허용 오차 패치 확인. 아직 본 재실행에서 해당 패치 적용 후 전체 통과를 확인하지 않았다. 새 5건 모두 통과.
 
 재분석 명령 (다운로드 불필요): `python followup_eval.py --replay windows-replay-v02.json --output windows-followup-results-new.json`. 추론을 다시 수행하려면 역사적 replay-v02.json을 보존한 별도 작업 디렉터리에서 `python replay_scores.py`를 실행한다. windows-followup-results.json은 최초 Windows 실측 버전의 결과이며 fixture 해시는 그 당시 파일 바이트 기준이다.
+
+### 후속 스냅샷 검사
+
+fix/windows-tests-and-ci@d374645c6d8ae694ac0eaa144d08e2e2c34eaebe의 snapshot.py/test_issue1.py/test_v2.py를 별도 경로에서 사용해 동일 역사적 원자료 및 followup 테스트를 재실행했다. 22/22 통과(9.644초). 코드 병합 없이 확인했으며, 부동소수점 허용 오차 외 라벨과 건수는 정확 일치를 검사한다.
