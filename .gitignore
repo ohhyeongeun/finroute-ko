@@ -2,3 +2,6 @@ __pycache__/
 *.pt
 .venv/
 .ruff_cache/
+
+gpu-adapter/
+runtime/

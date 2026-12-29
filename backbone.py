@@ -32,13 +32,17 @@ class Backbone:
         self.eps = norm.variance_epsilon
 
     @torch.no_grad()
-    def features(self, texts):
+    def features(self, texts, instruction=None):
         prompts = [
             self.tok.apply_chat_template(
                 [
                     {
                         "role": "user",
-                        "content": "문의 분류. A 송금 오류 B 카드 분실 C 환불 D 로그인 E 이체 한도 F 위험 또는 기타. 알파벳 하나만 답하세요.\n"
+                        "content": (
+                            instruction
+                            if instruction is not None
+                            else "문의 분류. A 송금 오류 B 카드 분실 C 환불 D 로그인 E 이체 한도 F 위험 또는 기타. 알파벳 하나만 답하세요.\n"
+                        )
                         + s,
                     }
                 ],

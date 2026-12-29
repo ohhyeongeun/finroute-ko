@@ -1,0 +1,18 @@
+{
+  "feedback": 8,
+  "before": {
+    "correct": 17,
+    "normal": 8,
+    "miss": 0,
+    "general": 3,
+    "unique": 1
+  },
+  "after": {
+    "correct": 14,
+    "normal": 7,
+    "miss": 1,
+    "general": 4,
+    "unique": 2
+  },
+  "promoted": false
+}

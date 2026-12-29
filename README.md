@@ -1,4 +1,18 @@
 # FinRoute-KO
+## v1.0 · 한국어 금융 문의 라우팅 실험실
+
+합성 데이터로 소형 언어 모델의 학습, 위험 검토, 한국어 능력 변화, 모델 교체를 재현한다. 자동 거래 기능은 없다. 최신 재학습 후보는 검증에서 성능이 하락해 자동 교체가 차단됐다.
+
+| 단계 | 구현 및 측정 |
+|---|---|
+| [v0.4 정밀도](V04.md) | CPU FP32·INT8·NF4 비교, CUDA QLoRA 학습 코드 |
+| [v0.5 추론 API](V05.md) | 실제 CPU 모델과 FastAPI, 선택적 vLLM |
+| [v0.6 분산 학습](V06.md) | CPU 두 프로세스 동기 학습, FSDP와 ZeRO 실행 경로 |
+| [v0.7 통합 평가](V07.md) | 한국어 18문항, 금융 50건, 대조 30건 |
+| [v1.0 학습·배포](V10.md) | 재학습, 검증, 로컬 모델 교체 및 복구, 지표 |
+
+[후속 검증 기록](VERIFY.md)에서 CPU FSDP·DeepSpeed ZeRO-2, NF4 한 단계 학습 및 원격 HTTP 검사를 확인할 수 있다. GPU QLoRA와 vLLM 실행 및 상시 배포는 미검증이다. 아래는 초기 버전과 재현 기록이다.
+
 > **[v0.3 위험 분류기와 SFT·DPO 비교](V03.md)** · [결과표와 실패 사례](V03-results.md) · CPU NF4 양자화 실험
 
 > **[v0.2 위험 문의 벤치마크](V02.md)** · 합성 데이터 10만 건 생성, 위험 누락률 및 검토율 비교. 아래는 초기 실험 기록이다.
@@ -34,6 +48,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
+python -m pip install -r requirements-api.txt
 python -m unittest
 python predict.py                 # 포함된 시드 7 replay 가중치로 가상 문장 입력
 python backbone.py                # 동결된 층 계산 및 일치 검사
