@@ -10,7 +10,7 @@ from predict_v3 import GuardedRouter
 def main():
     with open("v3.json", encoding="utf-8") as f:
         expected = json.load(f)["fp_7"]["sft90"]["guard"]["predictions"][50:]
-    router = GuardedRouter()
+    router = GuardedRouter(policy="v03")
     errors = []
     pairs = groups()[-1]
     assert len(expected) == len(pairs) == 30

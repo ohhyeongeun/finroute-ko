@@ -20,7 +20,7 @@ def int8(w):
 
 @torch.no_grad()
 def measure(mode):
-    m = GuardedRouter()
+    m = GuardedRouter(policy="v03")
     n = m.net
     size = 0
     for layer in n.lm.model.layers.modules():

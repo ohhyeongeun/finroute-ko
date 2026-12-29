@@ -30,10 +30,8 @@ class LiveRouter:
         adapter.load_state_dict(ck["state"])
         if not all(torch.isfinite(p).all() for p in adapter.parameters()):
             raise ValueError("invalid weights")
-        t, g = ck["threshold"], ck["risk_threshold"]
+        # Only the weights change. Cutoffs belong to the policy the gate also used.
         self.router.adapter = adapter.eval()
-        self.router.threshold = t
-        self.router.guard_threshold = g
         self.active = selected
 
     def route(self, s):

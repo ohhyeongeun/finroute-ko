@@ -49,14 +49,14 @@ def score():
     from backbone import REV, logits
     from predict_v3 import GuardedRouter
 
-    router = GuardedRouter()
+    router = GuardedRouter(policy="v03")
     n = router.net
     out = {
         "inputs": fingerprint(),
         "checkpoint": digest(CHECKPOINT),
         "revision": REV,
-        "threshold": router.threshold,
-        "risk_threshold": router.guard_threshold,
+        "threshold": router.policy.threshold,
+        "risk_threshold": router.policy.risk_threshold,
         "scores": {},
     }
     with torch.no_grad():
@@ -66,7 +66,7 @@ def score():
                 z = logits(router.adapter(*n.features([s])), n.scale, n.head, n.eps)
                 p = z.softmax(1)[0].tolist()
                 out["scores"][key].append(
-                    [p, float(router.guard.predict_proba([s])[0, 1])]
+                    [p, float(router.policy.guard.predict_proba([s])[0, 1])]
                 )
             print(key, len(dataset), flush=True)
     # Route the challenge end to end as an independent check of the replay below.

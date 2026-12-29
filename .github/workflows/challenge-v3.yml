@@ -1,4 +1,4 @@
-name: Challenge v0.3 router
+name: Check routers on the real model
 on:
   workflow_dispatch:
 permissions:
@@ -17,7 +17,23 @@ jobs:
       - run: |
           python -m pip install "$(grep '^torch==' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements.txt
-      - run: python challenge_v3.py --score
+      - name: Default policy reproduces the confirmation sets
+        run: python verify_policy.py
+      - name: v0.3 policy still reproduces its records
+        run: |
+          python verify_v3.py
+          cp challenge-v3.json /tmp/recorded.json
+          python challenge_v3.py --score
+          python - <<'PY'
+          import json
+          a, b = (json.load(open(p, encoding="utf-8")) for p in ("/tmp/recorded.json", "challenge-v3.json"))
+          def predictions(x):
+              if isinstance(x, dict):
+                  return {k: x[k] if k == "predictions" else predictions(x[k]) for k in x}
+              return None
+          assert predictions(a) == predictions(b), "v0.3 decisions changed"
+          print("v0.3 decisions unchanged")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

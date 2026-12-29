@@ -37,11 +37,8 @@ def score(sets):
     import torch
 
     from backbone import REV, logits
-    from denial import DENIAL
     from experiment import Adapter
-    from pairs import TRAIN, flatten, groups
-    from scenarios import rows
-    from select_policy import guard, linear
+    from policy import denial, v03
 
     data = torch.load("policy-features.pt", weights_only=True)
     ck = torch.load(CHECKPOINT, weights_only=True)
@@ -49,12 +46,8 @@ def score(sets):
         raise ValueError("stale features")
     model = Adapter()
     model.load_state_dict(ck["state"])
-    extra = flatten(DENIAL)
-    base = [(s, k in RISK) for s, k, _ in rows(0)]
-    base += [(s, y == REVIEW) for s, y in flatten(TRAIN)]
-    more = base + [(s, y == REVIEW) for s, y in extra]
-    before, after = guard(*zip(*base)), guard(*zip(*more))
-    lin = linear(*zip(*groups()[0] + extra))
+    old, new = v03(ck), denial()
+    before, after, lin = old.guard, new.guard, new.linear
     out = {
         "inputs": fingerprint(sets),
         "checkpoint": digest(CHECKPOINT),

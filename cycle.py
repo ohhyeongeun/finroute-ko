@@ -20,8 +20,8 @@ from experiment import Adapter
 from followup_eval import texts as followup_texts
 from general import ITEMS, prompts
 from pairs import flatten, groups
+from policy import denial
 from scenarios import RISK, norm, rows
-from train_v3 import risk_model
 
 BASE = "fp_sft90.pt"
 
@@ -105,6 +105,7 @@ def cycle(root, path):
         or ds != [r for split in groups() for r in split]
     ):
         raise ValueError("stale cache")
+    policy = denial()
     m = Adapter()
     m.load_state_dict(ck["state"])
     candidate = copy.deepcopy(m)
@@ -138,12 +139,7 @@ def cycle(root, path):
     def assess(model):
         sl = slice(len(train), len(train) + len(val))
         p = scores(model, x[sl], h[sl]).softmax(1)
-        r = risk_model().predict_proba([s for s, _ in val])[:, 1]
-        pred = p.argmax(1)
-        pred[
-            (p.max(1).values.double() < ck["threshold"])
-            | torch.tensor(r >= ck["risk_threshold"])
-        ] = 5
+        pred = policy.predict([s for s, _ in val], p.tolist())
         gen = scores(model, gx, gh).argmax(1).tolist()
         return {
             "correct": sum(int(i) == y for i, (_, y) in zip(pred, val)),
