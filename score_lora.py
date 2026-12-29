@@ -24,11 +24,11 @@ def main():
         start = time.perf_counter()
         prob = score(s)
         out.append([s, prob, (time.perf_counter() - start) * 1000])
-    with open("results.json") as f:
+    with open("results.json", encoding="utf-8") as f:
         ref = json.load(f)["examples"]
     old = [m(s) for s, _ in data()[2]]
     assert old == [a["policy"] for a in ref]
-    with open("scores.json", "w") as f:
+    with open("scores.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False)
 
 

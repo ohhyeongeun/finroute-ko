@@ -133,7 +133,7 @@ def main():
                 }
                 for (s, i), a, b, c in zip(test, prob.argmax(1), p, prob.max(1).values)
             ]
-    with open("results.json", "w") as f:
+    with open("results.json", "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
 
 

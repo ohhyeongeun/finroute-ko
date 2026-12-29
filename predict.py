@@ -44,7 +44,7 @@ if __name__ == "__main__":
             start = time.perf_counter()
             outputs.append(model(s))
             times.append((time.perf_counter() - start) * 1000)
-        with open("results.json") as f:
+        with open("results.json", encoding="utf-8") as f:
             expected = [r["policy"] for r in json.load(f)["examples"]]
         result = {
             "n": len(times),
@@ -53,7 +53,7 @@ if __name__ == "__main__":
             "agreement": sum(a == b for a, b in zip(outputs, expected)),
         }
         print(result)
-        with open("latency.json", "w") as f:
+        with open("latency.json", "w", encoding="utf-8") as f:
             json.dump(result, f, indent=2)
     elif sys.argv[1:] == ["--guarded"]:
         print(model.guarded(input("가상 문의 > ")))

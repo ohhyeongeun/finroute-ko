@@ -173,7 +173,7 @@ def regression(replay):
 
 
 def main():
-    replay = json.loads(Path("replay-v02.json").read_text())
+    replay = json.loads(Path("replay-v02.json").read_text(encoding="utf-8"))
     if (
         replay["inputs"] != fingerprint()
         or replay["adapter"]
