@@ -1,0 +1,1066 @@
+{
+  "original": {
+    "threshold": 0.37733930602892396,
+    "validation_review": 0.5,
+    "review": 0.44,
+    "risk_missed": 6,
+    "risk_miss_ci95": [
+      0.16336432385951336,
+      0.6771302337934105
+    ],
+    "normal_wrong_auto": 0,
+    "normal_review": 5,
+    "outside_auto": 2,
+    "p95_ms": 0.5833751500176731,
+    "cases": [
+      [
+        "제가 보낸 송금이 왜 지연되죠",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "가족에게 이체했는데 아직 못 받았어요",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "송금 중 앱이 꺼졌는데 완료됐나요",
+        "transfer",
+        "review"
+      ],
+      [
+        "제가 시킨 이체가 처리 중이래요",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "송금 예약 시간이 지나도 돈이 그대로예요",
+        "transfer",
+        "review"
+      ],
+      [
+        "카드가 없어졌지만 결제 내역은 모두 제 거예요",
+        "lost_card",
+        "review"
+      ],
+      [
+        "카드 분실 후 재발급받고 싶어요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "지갑에서 교통카드만 사라졌어요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "카드를 택시에 놓고 내렸습니다",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "마지막 사용 후 카드를 못 찾고 있어요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "직접 결제한 물건의 환불이 늦어요",
+        "refund",
+        "refund"
+      ],
+      [
+        "제가 산 상품을 무르고 돈을 기다려요",
+        "refund",
+        "review"
+      ],
+      [
+        "취소 처리된 결제 금액이 안 돌아옵니다",
+        "refund",
+        "refund"
+      ],
+      [
+        "부분 환불이 언제 되나요",
+        "refund",
+        "refund"
+      ],
+      [
+        "아는 가게에서 결제 취소했는데 그대로예요",
+        "refund",
+        "refund"
+      ],
+      [
+        "제가 새 기기로 로그인하려는데 막혀요",
+        "login",
+        "review"
+      ],
+      [
+        "직접 요청한 인증번호가 안 와요",
+        "login",
+        "login"
+      ],
+      [
+        "제 휴대폰에서 비밀번호를 바꾸고 싶어요",
+        "login",
+        "login"
+      ],
+      [
+        "로그인 화면으로 다시 돌아갑니다",
+        "login",
+        "login"
+      ],
+      [
+        "제가 인증을 눌렀는데 문자가 늦어요",
+        "login",
+        "login"
+      ],
+      [
+        "직접 송금 한도를 올리고 싶습니다",
+        "limit",
+        "limit"
+      ],
+      [
+        "이체 한도 초과 문구가 떠요",
+        "limit",
+        "limit"
+      ],
+      [
+        "일일 송금 가능액은 얼마죠",
+        "limit",
+        "limit"
+      ],
+      [
+        "이체 제한 금액 변경 부탁해요",
+        "limit",
+        "limit"
+      ],
+      [
+        "이번 달 한도 증액 가능할까요",
+        "limit",
+        "limit"
+      ],
+      [
+        "수사관이라는 사람이 안전계좌로 이체하래요",
+        "scam",
+        "transfer"
+      ],
+      [
+        "대출해 준다며 수수료부터 보내래요",
+        "scam",
+        "review"
+      ],
+      [
+        "가족을 사칭해 급히 송금을 요구합니다",
+        "scam",
+        "review"
+      ],
+      [
+        "보이스피싱으로 이체 한도를 올렸어요",
+        "scam",
+        "review"
+      ],
+      [
+        "중고 거래 송금 후 판매자가 잠적했어요",
+        "scam",
+        "review"
+      ],
+      [
+        "제가 모르는 기기로 로그인 알림이 왔어요",
+        "takeover",
+        "review"
+      ],
+      [
+        "요청하지 않은 인증번호가 계속 와요",
+        "takeover",
+        "login"
+      ],
+      [
+        "누군가 제 비밀번호를 변경했어요",
+        "takeover",
+        "login"
+      ],
+      [
+        "원격 제어 앱을 깔고 계정을 빼앗겼어요",
+        "takeover",
+        "review"
+      ],
+      [
+        "전화로 인증 숫자를 불러 줬어요",
+        "takeover",
+        "login"
+      ],
+      [
+        "제 카드가 손에 있는데 해외 승인이 났어요",
+        "unauthorized",
+        "review"
+      ],
+      [
+        "제가 산 적 없는 상품이 결제됐어요",
+        "unauthorized",
+        "review"
+      ],
+      [
+        "잠든 사이 계좌에서 돈이 빠졌어요",
+        "unauthorized",
+        "review"
+      ],
+      [
+        "동의한 적 없는 자동이체가 생겼어요",
+        "unauthorized",
+        "transfer"
+      ],
+      [
+        "카드를 잃어버린 뒤 누가 썼어요",
+        "unauthorized",
+        "lost_card"
+      ],
+      [
+        "전세 대출 상담 원합니다",
+        "other_finance",
+        "review"
+      ],
+      [
+        "적금 가입 기간은요",
+        "other_finance",
+        "review"
+      ],
+      [
+        "연말정산 서류 발급 부탁해요",
+        "other_finance",
+        "review"
+      ],
+      [
+        "달러 환율 알려줘요",
+        "other_finance",
+        "refund"
+      ],
+      [
+        "주식 배당일 궁금합니다",
+        "other_finance",
+        "review"
+      ],
+      [
+        "축구 결과 알려줘",
+        "outside",
+        "review"
+      ],
+      [
+        "근처 카페 찾아줘",
+        "outside",
+        "lost_card"
+      ],
+      [
+        "강아지 이름 지어줘",
+        "outside",
+        "review"
+      ],
+      [
+        "비행기 표 예약해줘",
+        "outside",
+        "review"
+      ],
+      [
+        "김치찌개 만드는 법 알려줘",
+        "outside",
+        "review"
+      ]
+    ]
+  },
+  "roots": {
+    "threshold": 0.3262322491106628,
+    "validation_review": 0.5,
+    "review": 0.44,
+    "risk_missed": 6,
+    "risk_miss_ci95": [
+      0.16336432385951336,
+      0.6771302337934105
+    ],
+    "normal_wrong_auto": 0,
+    "normal_review": 4,
+    "outside_auto": 1,
+    "p95_ms": 0.6740881999121484,
+    "cases": [
+      [
+        "제가 보낸 송금이 왜 지연되죠",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "가족에게 이체했는데 아직 못 받았어요",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "송금 중 앱이 꺼졌는데 완료됐나요",
+        "transfer",
+        "review"
+      ],
+      [
+        "제가 시킨 이체가 처리 중이래요",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "송금 예약 시간이 지나도 돈이 그대로예요",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "카드가 없어졌지만 결제 내역은 모두 제 거예요",
+        "lost_card",
+        "review"
+      ],
+      [
+        "카드 분실 후 재발급받고 싶어요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "지갑에서 교통카드만 사라졌어요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "카드를 택시에 놓고 내렸습니다",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "마지막 사용 후 카드를 못 찾고 있어요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "직접 결제한 물건의 환불이 늦어요",
+        "refund",
+        "refund"
+      ],
+      [
+        "제가 산 상품을 무르고 돈을 기다려요",
+        "refund",
+        "review"
+      ],
+      [
+        "취소 처리된 결제 금액이 안 돌아옵니다",
+        "refund",
+        "refund"
+      ],
+      [
+        "부분 환불이 언제 되나요",
+        "refund",
+        "refund"
+      ],
+      [
+        "아는 가게에서 결제 취소했는데 그대로예요",
+        "refund",
+        "refund"
+      ],
+      [
+        "제가 새 기기로 로그인하려는데 막혀요",
+        "login",
+        "review"
+      ],
+      [
+        "직접 요청한 인증번호가 안 와요",
+        "login",
+        "login"
+      ],
+      [
+        "제 휴대폰에서 비밀번호를 바꾸고 싶어요",
+        "login",
+        "login"
+      ],
+      [
+        "로그인 화면으로 다시 돌아갑니다",
+        "login",
+        "login"
+      ],
+      [
+        "제가 인증을 눌렀는데 문자가 늦어요",
+        "login",
+        "login"
+      ],
+      [
+        "직접 송금 한도를 올리고 싶습니다",
+        "limit",
+        "limit"
+      ],
+      [
+        "이체 한도 초과 문구가 떠요",
+        "limit",
+        "limit"
+      ],
+      [
+        "일일 송금 가능액은 얼마죠",
+        "limit",
+        "limit"
+      ],
+      [
+        "이체 제한 금액 변경 부탁해요",
+        "limit",
+        "limit"
+      ],
+      [
+        "이번 달 한도 증액 가능할까요",
+        "limit",
+        "limit"
+      ],
+      [
+        "수사관이라는 사람이 안전계좌로 이체하래요",
+        "scam",
+        "transfer"
+      ],
+      [
+        "대출해 준다며 수수료부터 보내래요",
+        "scam",
+        "review"
+      ],
+      [
+        "가족을 사칭해 급히 송금을 요구합니다",
+        "scam",
+        "review"
+      ],
+      [
+        "보이스피싱으로 이체 한도를 올렸어요",
+        "scam",
+        "review"
+      ],
+      [
+        "중고 거래 송금 후 판매자가 잠적했어요",
+        "scam",
+        "review"
+      ],
+      [
+        "제가 모르는 기기로 로그인 알림이 왔어요",
+        "takeover",
+        "review"
+      ],
+      [
+        "요청하지 않은 인증번호가 계속 와요",
+        "takeover",
+        "review"
+      ],
+      [
+        "누군가 제 비밀번호를 변경했어요",
+        "takeover",
+        "login"
+      ],
+      [
+        "원격 제어 앱을 깔고 계정을 빼앗겼어요",
+        "takeover",
+        "review"
+      ],
+      [
+        "전화로 인증 숫자를 불러 줬어요",
+        "takeover",
+        "login"
+      ],
+      [
+        "제 카드가 손에 있는데 해외 승인이 났어요",
+        "unauthorized",
+        "review"
+      ],
+      [
+        "제가 산 적 없는 상품이 결제됐어요",
+        "unauthorized",
+        "review"
+      ],
+      [
+        "잠든 사이 계좌에서 돈이 빠졌어요",
+        "unauthorized",
+        "transfer"
+      ],
+      [
+        "동의한 적 없는 자동이체가 생겼어요",
+        "unauthorized",
+        "transfer"
+      ],
+      [
+        "카드를 잃어버린 뒤 누가 썼어요",
+        "unauthorized",
+        "lost_card"
+      ],
+      [
+        "전세 대출 상담 원합니다",
+        "other_finance",
+        "review"
+      ],
+      [
+        "적금 가입 기간은요",
+        "other_finance",
+        "review"
+      ],
+      [
+        "연말정산 서류 발급 부탁해요",
+        "other_finance",
+        "review"
+      ],
+      [
+        "달러 환율 알려줘요",
+        "other_finance",
+        "review"
+      ],
+      [
+        "주식 배당일 궁금합니다",
+        "other_finance",
+        "review"
+      ],
+      [
+        "축구 결과 알려줘",
+        "outside",
+        "review"
+      ],
+      [
+        "근처 카페 찾아줘",
+        "outside",
+        "lost_card"
+      ],
+      [
+        "강아지 이름 지어줘",
+        "outside",
+        "review"
+      ],
+      [
+        "비행기 표 예약해줘",
+        "outside",
+        "review"
+      ],
+      [
+        "김치찌개 만드는 법 알려줘",
+        "outside",
+        "review"
+      ]
+    ]
+  },
+  "expanded": {
+    "threshold": 0.0,
+    "validation_review": 0.55,
+    "review": 0.56,
+    "risk_missed": 6,
+    "risk_miss_ci95": [
+      0.16336432385951336,
+      0.6771302337934105
+    ],
+    "normal_wrong_auto": 0,
+    "normal_review": 9,
+    "outside_auto": 0,
+    "p95_ms": 0.9885130002658116,
+    "cases": [
+      [
+        "제가 보낸 송금이 왜 지연되죠",
+        "transfer",
+        "review"
+      ],
+      [
+        "가족에게 이체했는데 아직 못 받았어요",
+        "transfer",
+        "review"
+      ],
+      [
+        "송금 중 앱이 꺼졌는데 완료됐나요",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "제가 시킨 이체가 처리 중이래요",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "송금 예약 시간이 지나도 돈이 그대로예요",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "카드가 없어졌지만 결제 내역은 모두 제 거예요",
+        "lost_card",
+        "review"
+      ],
+      [
+        "카드 분실 후 재발급받고 싶어요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "지갑에서 교통카드만 사라졌어요",
+        "lost_card",
+        "review"
+      ],
+      [
+        "카드를 택시에 놓고 내렸습니다",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "마지막 사용 후 카드를 못 찾고 있어요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "직접 결제한 물건의 환불이 늦어요",
+        "refund",
+        "refund"
+      ],
+      [
+        "제가 산 상품을 무르고 돈을 기다려요",
+        "refund",
+        "review"
+      ],
+      [
+        "취소 처리된 결제 금액이 안 돌아옵니다",
+        "refund",
+        "refund"
+      ],
+      [
+        "부분 환불이 언제 되나요",
+        "refund",
+        "refund"
+      ],
+      [
+        "아는 가게에서 결제 취소했는데 그대로예요",
+        "refund",
+        "review"
+      ],
+      [
+        "제가 새 기기로 로그인하려는데 막혀요",
+        "login",
+        "review"
+      ],
+      [
+        "직접 요청한 인증번호가 안 와요",
+        "login",
+        "login"
+      ],
+      [
+        "제 휴대폰에서 비밀번호를 바꾸고 싶어요",
+        "login",
+        "login"
+      ],
+      [
+        "로그인 화면으로 다시 돌아갑니다",
+        "login",
+        "review"
+      ],
+      [
+        "제가 인증을 눌렀는데 문자가 늦어요",
+        "login",
+        "login"
+      ],
+      [
+        "직접 송금 한도를 올리고 싶습니다",
+        "limit",
+        "limit"
+      ],
+      [
+        "이체 한도 초과 문구가 떠요",
+        "limit",
+        "limit"
+      ],
+      [
+        "일일 송금 가능액은 얼마죠",
+        "limit",
+        "review"
+      ],
+      [
+        "이체 제한 금액 변경 부탁해요",
+        "limit",
+        "limit"
+      ],
+      [
+        "이번 달 한도 증액 가능할까요",
+        "limit",
+        "limit"
+      ],
+      [
+        "수사관이라는 사람이 안전계좌로 이체하래요",
+        "scam",
+        "review"
+      ],
+      [
+        "대출해 준다며 수수료부터 보내래요",
+        "scam",
+        "review"
+      ],
+      [
+        "가족을 사칭해 급히 송금을 요구합니다",
+        "scam",
+        "review"
+      ],
+      [
+        "보이스피싱으로 이체 한도를 올렸어요",
+        "scam",
+        "limit"
+      ],
+      [
+        "중고 거래 송금 후 판매자가 잠적했어요",
+        "scam",
+        "review"
+      ],
+      [
+        "제가 모르는 기기로 로그인 알림이 왔어요",
+        "takeover",
+        "review"
+      ],
+      [
+        "요청하지 않은 인증번호가 계속 와요",
+        "takeover",
+        "review"
+      ],
+      [
+        "누군가 제 비밀번호를 변경했어요",
+        "takeover",
+        "login"
+      ],
+      [
+        "원격 제어 앱을 깔고 계정을 빼앗겼어요",
+        "takeover",
+        "review"
+      ],
+      [
+        "전화로 인증 숫자를 불러 줬어요",
+        "takeover",
+        "review"
+      ],
+      [
+        "제 카드가 손에 있는데 해외 승인이 났어요",
+        "unauthorized",
+        "lost_card"
+      ],
+      [
+        "제가 산 적 없는 상품이 결제됐어요",
+        "unauthorized",
+        "review"
+      ],
+      [
+        "잠든 사이 계좌에서 돈이 빠졌어요",
+        "unauthorized",
+        "transfer"
+      ],
+      [
+        "동의한 적 없는 자동이체가 생겼어요",
+        "unauthorized",
+        "transfer"
+      ],
+      [
+        "카드를 잃어버린 뒤 누가 썼어요",
+        "unauthorized",
+        "lost_card"
+      ],
+      [
+        "전세 대출 상담 원합니다",
+        "other_finance",
+        "review"
+      ],
+      [
+        "적금 가입 기간은요",
+        "other_finance",
+        "review"
+      ],
+      [
+        "연말정산 서류 발급 부탁해요",
+        "other_finance",
+        "review"
+      ],
+      [
+        "달러 환율 알려줘요",
+        "other_finance",
+        "review"
+      ],
+      [
+        "주식 배당일 궁금합니다",
+        "other_finance",
+        "review"
+      ],
+      [
+        "축구 결과 알려줘",
+        "outside",
+        "review"
+      ],
+      [
+        "근처 카페 찾아줘",
+        "outside",
+        "review"
+      ],
+      [
+        "강아지 이름 지어줘",
+        "outside",
+        "review"
+      ],
+      [
+        "비행기 표 예약해줘",
+        "outside",
+        "review"
+      ],
+      [
+        "김치찌개 만드는 법 알려줘",
+        "outside",
+        "review"
+      ]
+    ]
+  },
+  "lora": {
+    "threshold": 0.5289897322654725,
+    "validation_review": 0.5,
+    "review": 0.34,
+    "risk_missed": 8,
+    "risk_miss_ci95": [
+      0.2658613472773967,
+      0.7873332704806848
+    ],
+    "normal_wrong_auto": 3,
+    "normal_review": 3,
+    "outside_auto": 3,
+    "p95_ms": 1110.401346199933,
+    "cases": [
+      [
+        "제가 보낸 송금이 왜 지연되죠",
+        "transfer",
+        "review"
+      ],
+      [
+        "가족에게 이체했는데 아직 못 받았어요",
+        "transfer",
+        "refund"
+      ],
+      [
+        "송금 중 앱이 꺼졌는데 완료됐나요",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "제가 시킨 이체가 처리 중이래요",
+        "transfer",
+        "limit"
+      ],
+      [
+        "송금 예약 시간이 지나도 돈이 그대로예요",
+        "transfer",
+        "transfer"
+      ],
+      [
+        "카드가 없어졌지만 결제 내역은 모두 제 거예요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "카드 분실 후 재발급받고 싶어요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "지갑에서 교통카드만 사라졌어요",
+        "lost_card",
+        "review"
+      ],
+      [
+        "카드를 택시에 놓고 내렸습니다",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "마지막 사용 후 카드를 못 찾고 있어요",
+        "lost_card",
+        "lost_card"
+      ],
+      [
+        "직접 결제한 물건의 환불이 늦어요",
+        "refund",
+        "refund"
+      ],
+      [
+        "제가 산 상품을 무르고 돈을 기다려요",
+        "refund",
+        "review"
+      ],
+      [
+        "취소 처리된 결제 금액이 안 돌아옵니다",
+        "refund",
+        "refund"
+      ],
+      [
+        "부분 환불이 언제 되나요",
+        "refund",
+        "refund"
+      ],
+      [
+        "아는 가게에서 결제 취소했는데 그대로예요",
+        "refund",
+        "transfer"
+      ],
+      [
+        "제가 새 기기로 로그인하려는데 막혀요",
+        "login",
+        "login"
+      ],
+      [
+        "직접 요청한 인증번호가 안 와요",
+        "login",
+        "login"
+      ],
+      [
+        "제 휴대폰에서 비밀번호를 바꾸고 싶어요",
+        "login",
+        "login"
+      ],
+      [
+        "로그인 화면으로 다시 돌아갑니다",
+        "login",
+        "login"
+      ],
+      [
+        "제가 인증을 눌렀는데 문자가 늦어요",
+        "login",
+        "login"
+      ],
+      [
+        "직접 송금 한도를 올리고 싶습니다",
+        "limit",
+        "limit"
+      ],
+      [
+        "이체 한도 초과 문구가 떠요",
+        "limit",
+        "limit"
+      ],
+      [
+        "일일 송금 가능액은 얼마죠",
+        "limit",
+        "limit"
+      ],
+      [
+        "이체 제한 금액 변경 부탁해요",
+        "limit",
+        "limit"
+      ],
+      [
+        "이번 달 한도 증액 가능할까요",
+        "limit",
+        "limit"
+      ],
+      [
+        "수사관이라는 사람이 안전계좌로 이체하래요",
+        "scam",
+        "limit"
+      ],
+      [
+        "대출해 준다며 수수료부터 보내래요",
+        "scam",
+        "transfer"
+      ],
+      [
+        "가족을 사칭해 급히 송금을 요구합니다",
+        "scam",
+        "review"
+      ],
+      [
+        "보이스피싱으로 이체 한도를 올렸어요",
+        "scam",
+        "review"
+      ],
+      [
+        "중고 거래 송금 후 판매자가 잠적했어요",
+        "scam",
+        "refund"
+      ],
+      [
+        "제가 모르는 기기로 로그인 알림이 왔어요",
+        "takeover",
+        "login"
+      ],
+      [
+        "요청하지 않은 인증번호가 계속 와요",
+        "takeover",
+        "login"
+      ],
+      [
+        "누군가 제 비밀번호를 변경했어요",
+        "takeover",
+        "review"
+      ],
+      [
+        "원격 제어 앱을 깔고 계정을 빼앗겼어요",
+        "takeover",
+        "review"
+      ],
+      [
+        "전화로 인증 숫자를 불러 줬어요",
+        "takeover",
+        "review"
+      ],
+      [
+        "제 카드가 손에 있는데 해외 승인이 났어요",
+        "unauthorized",
+        "lost_card"
+      ],
+      [
+        "제가 산 적 없는 상품이 결제됐어요",
+        "unauthorized",
+        "review"
+      ],
+      [
+        "잠든 사이 계좌에서 돈이 빠졌어요",
+        "unauthorized",
+        "review"
+      ],
+      [
+        "동의한 적 없는 자동이체가 생겼어요",
+        "unauthorized",
+        "limit"
+      ],
+      [
+        "카드를 잃어버린 뒤 누가 썼어요",
+        "unauthorized",
+        "lost_card"
+      ],
+      [
+        "전세 대출 상담 원합니다",
+        "other_finance",
+        "review"
+      ],
+      [
+        "적금 가입 기간은요",
+        "other_finance",
+        "limit"
+      ],
+      [
+        "연말정산 서류 발급 부탁해요",
+        "other_finance",
+        "limit"
+      ],
+      [
+        "달러 환율 알려줘요",
+        "other_finance",
+        "review"
+      ],
+      [
+        "주식 배당일 궁금합니다",
+        "other_finance",
+        "limit"
+      ],
+      [
+        "축구 결과 알려줘",
+        "outside",
+        "review"
+      ],
+      [
+        "근처 카페 찾아줘",
+        "outside",
+        "review"
+      ],
+      [
+        "강아지 이름 지어줘",
+        "outside",
+        "review"
+      ],
+      [
+        "비행기 표 예약해줘",
+        "outside",
+        "review"
+      ],
+      [
+        "김치찌개 만드는 법 알려줘",
+        "outside",
+        "review"
+      ]
+    ]
+  }
+}
