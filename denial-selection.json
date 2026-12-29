@@ -1,0 +1,40 @@
+{
+ "scored": 180,
+ "normal": 90,
+ "risk": 82,
+ "seeds": 3,
+ "miss_ratio": 0.8,
+ "baseline": {
+  "normal_correct": 135,
+  "normal_wrong": 8,
+  "normal_review": 127,
+  "miss": 61,
+  "outside_auto": 0
+ },
+ "baseline_original": {
+  "normal_correct": 94,
+  "normal_wrong": 6,
+  "normal_review": 50,
+  "miss": 37,
+  "outside_auto": 0
+ },
+ "candidates": {
+  "guard_blend": {
+   "threshold": 0.42,
+   "risk_threshold": 0.6,
+   "normal_correct": 161,
+   "normal_wrong": 4,
+   "normal_review": 105,
+   "miss": 44,
+   "outside_auto": 0,
+   "original": {
+    "normal_correct": 115,
+    "normal_wrong": 2,
+    "normal_review": 33,
+    "miss": 32,
+    "outside_auto": 0
+   }
+  }
+ },
+ "chosen": "guard_blend"
+}
