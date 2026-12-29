@@ -1,0 +1,28 @@
+name: Export policy features
+on:
+  workflow_dispatch:
+  push:
+    branches: [improve/normal-review]
+    paths: ['.github/workflows/policy-features.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install "$(grep '^torch==' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - run: python export_features.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: policy-features
+          path: policy-features.pt
+          retention-days: 14
