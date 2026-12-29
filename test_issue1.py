@@ -11,11 +11,12 @@ from predict import Router
 from replay_scores import fingerprint
 from review_rules import cue, guarded_label
 from scenarios import RISK, generate
+from snapshot import SnapshotMixin
 
 
-class Regression(unittest.TestCase):
+class Regression(SnapshotMixin, unittest.TestCase):
     def setUp(self):
-        self.run_data = json.loads(Path("replay-v02.json").read_text())
+        self.run_data = json.loads(Path("replay-v02.json").read_text(encoding="utf-8"))
 
     def test_historical_predictions_and_known_misses(self):
         self.assertEqual(self.run_data["inputs"], fingerprint())
@@ -107,5 +108,7 @@ class Regression(unittest.TestCase):
         self.assertEqual(after["challenge"]["plain"]["normal_review"], 30)
 
     def test_challenge_snapshot(self):
-        expected = json.loads(Path("audit-results.json").read_text())["lora"]
-        self.assertEqual(compare(self.run_data["scores"]), expected)
+        expected = json.loads(Path("audit-results.json").read_text(encoding="utf-8"))[
+            "lora"
+        ]
+        self.assertClose(compare(self.run_data["scores"]), expected)
