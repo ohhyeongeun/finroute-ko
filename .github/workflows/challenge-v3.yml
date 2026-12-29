@@ -1,9 +1,6 @@
 name: Challenge v0.3 router
 on:
   workflow_dispatch:
-  push:
-    branches: [eval/v03-challenge]
-    paths: ['.github/workflows/challenge-v3.yml']
 permissions:
   contents: read
 jobs:
