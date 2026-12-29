@@ -6,6 +6,7 @@ from backbone import REV, Backbone
 from challenge import cases
 from confirm import confirm_cases
 from confirm2 import confirm2_cases
+from confirm3 import confirm3_cases
 from denial import DENIAL
 from pairs import flatten, groups
 
@@ -21,6 +22,7 @@ def split_texts():
         "confirm": [s for _, s, _, _ in confirm_cases()],
         "denial": [s for s, _ in flatten(DENIAL)],
         "confirm2": [s for _, s, _, _ in confirm2_cases()],
+        "confirm3": [s for _, s, _, _ in confirm3_cases()],
     }
 
 
