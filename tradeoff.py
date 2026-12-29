@@ -41,7 +41,7 @@ def main():
         predictions.append(LABELS[model.predict([s])[0]])
         times.append((time.perf_counter() - start) * 1000)
     print("TF-IDF ms p50/p95", np.percentile(times, [50, 95]))
-    with open("results.json") as f:
+    with open("results.json", encoding="utf-8") as f:
         rows = json.load(f)["examples"]
     assert [s for s, _ in test] == [r["text"] for r in rows]
     print("model auto wrong_auto missed_review normalized_cost")
