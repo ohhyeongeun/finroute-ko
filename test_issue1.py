@@ -11,9 +11,10 @@ from predict import Router
 from replay_scores import fingerprint
 from review_rules import cue, guarded_label
 from scenarios import RISK, generate
+from snapshot import SnapshotMixin
 
 
-class Regression(unittest.TestCase):
+class Regression(SnapshotMixin, unittest.TestCase):
     def setUp(self):
         self.run_data = json.loads(Path("replay-v02.json").read_text(encoding="utf-8"))
 
@@ -105,21 +106,6 @@ class Regression(unittest.TestCase):
         self.assertEqual(after["challenge"]["plain"]["risk"]["miss"], 0)
         self.assertEqual(after["challenge"]["plain"]["pairs_correct"], 0)
         self.assertEqual(after["challenge"]["plain"]["normal_review"], 30)
-
-    def assertClose(self, a, b, where="lora"):
-        """Exact structure, labels and counts. Allow last-digit float drift across OSes."""
-        if isinstance(b, dict):
-            self.assertEqual(a.keys(), b.keys(), where)
-            for k in b:
-                self.assertClose(a[k], b[k], f"{where}.{k}")
-        elif isinstance(b, list):
-            self.assertEqual(len(a), len(b), where)
-            for i, (x, y) in enumerate(zip(a, b)):
-                self.assertClose(x, y, f"{where}[{i}]")
-        elif isinstance(b, float):
-            self.assertAlmostEqual(a, b, places=9, msg=where)
-        else:
-            self.assertEqual(a, b, where)
 
     def test_challenge_snapshot(self):
         expected = json.loads(Path("audit-results.json").read_text(encoding="utf-8"))[
