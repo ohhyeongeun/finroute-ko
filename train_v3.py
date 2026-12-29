@@ -133,7 +133,7 @@ def main():
     for mode in ["fp", "nf4"]:
         for seed in [7, 17, 27]:
             result[f"{mode}_{seed}"] = run(mode, seed, risk)
-    with open("v3.json", "w") as f:
+    with open("v3.json", "w", encoding="utf-8") as f:
         json.dump(result, f, indent=1)
     for mode in ["fp", "nf4"]:
         for method in ["sft60", "sft90", "dpo"]:
