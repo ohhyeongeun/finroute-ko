@@ -11,6 +11,7 @@ import torch
 
 from backbone import REV, Backbone, logits
 from challenge import cases
+from confirm import confirm_cases
 from corpus import data
 from experiment import Adapter
 from followup_eval import texts as followup_texts
@@ -59,6 +60,7 @@ def reserved():
     texts += [s for split in data() for s, _ in split]
     texts += [s for _, s, _, _ in cases()]
     texts += followup_texts()
+    texts += [s for _, s, _, _ in confirm_cases()]
     return set(map(norm, texts))
 
 
