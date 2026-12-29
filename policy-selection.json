@@ -1,0 +1,48 @@
+{
+ "scored": 100,
+ "seeds": 3,
+ "normal": 50,
+ "risk": 42,
+ "baseline": {
+  "normal_correct": 92,
+  "normal_wrong": 7,
+  "normal_review": 51,
+  "miss": 20,
+  "outside_auto": 1
+ },
+ "candidates": {
+  "current": {
+   "threshold": 0.56,
+   "normal_correct": 92,
+   "normal_wrong": 7,
+   "normal_review": 51,
+   "miss": 20,
+   "outside_auto": 1
+  },
+  "prior": {
+   "threshold": 0.66,
+   "normal_correct": 90,
+   "normal_wrong": 6,
+   "normal_review": 54,
+   "miss": 20,
+   "outside_auto": 1
+  },
+  "blend": {
+   "threshold": 0.42,
+   "normal_correct": 105,
+   "normal_wrong": 4,
+   "normal_review": 41,
+   "miss": 19,
+   "outside_auto": 0
+  },
+  "prior_blend": {
+   "threshold": 0.46,
+   "normal_correct": 105,
+   "normal_wrong": 3,
+   "normal_review": 42,
+   "miss": 19,
+   "outside_auto": 0
+  }
+ },
+ "chosen": "blend"
+}
