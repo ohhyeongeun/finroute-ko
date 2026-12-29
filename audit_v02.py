@@ -84,6 +84,8 @@ def linear_scores(texts, labels, weights=None, vectorizer=None):
 def interval(mask, miss):
     n = int(mask.sum())
     count = int((mask & miss).sum())
+    if not n:
+        return {"miss": 0, "n": 0, "rate": None, "ci95": None}
     return {
         "miss": count,
         "n": n,

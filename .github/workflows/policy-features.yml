@@ -1,9 +1,6 @@
 name: Export policy features
 on:
   workflow_dispatch:
-  push:
-    branches: [improve/normal-review]
-    paths: ['.github/workflows/policy-features.yml']
 permissions:
   contents: read
 jobs:
