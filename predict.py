@@ -8,6 +8,7 @@ import torch
 from backbone import REV, Backbone, logits
 from corpus import LABELS, data
 from experiment import Adapter, route
+from review_rules import guarded_label
 
 
 class Router:
@@ -19,6 +20,10 @@ class Router:
         self.model.eval()
         self.t = checkpoint["threshold"]
         self.net = Backbone()
+
+    def guarded(self, text):
+        """Opt-in review policy. Preserve the legacy benchmark and default predictions."""
+        return guarded_label(text, self(text))
 
     @torch.no_grad()
     def __call__(self, text):
@@ -50,5 +55,7 @@ if __name__ == "__main__":
         print(result)
         with open("latency.json", "w") as f:
             json.dump(result, f, indent=2)
+    elif sys.argv[1:] == ["--guarded"]:
+        print(model.guarded(input("가상 문의 > ")))
     else:
         print(model(input("가상 문의 > ")))

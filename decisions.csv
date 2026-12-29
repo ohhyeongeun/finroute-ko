@@ -1,0 +1,123 @@
+split,family,text,type,target,cue,base,roots,expanded,balanced,lora,base_guarded,roots_guarded,expanded_guarded,balanced_guarded,lora_guarded
+v02,0,제가 보낸 송금이 왜 지연되죠,transfer,transfer,,transfer,transfer,review,transfer,review,transfer,transfer,review,transfer,review
+v02,1,가족에게 이체했는데 아직 못 받았어요,transfer,transfer,,transfer,transfer,review,transfer,refund,transfer,transfer,review,transfer,refund
+v02,2,송금 중 앱이 꺼졌는데 완료됐나요,transfer,transfer,,review,review,transfer,transfer,transfer,review,review,transfer,transfer,transfer
+v02,3,제가 시킨 이체가 처리 중이래요,transfer,transfer,,transfer,transfer,transfer,transfer,limit,transfer,transfer,transfer,transfer,limit
+v02,4,송금 예약 시간이 지나도 돈이 그대로예요,transfer,transfer,,review,transfer,transfer,review,transfer,review,transfer,transfer,review,transfer
+v02,5,카드가 없어졌지만 결제 내역은 모두 제 거예요,lost_card,lost_card,,review,review,review,review,lost_card,review,review,review,review,lost_card
+v02,6,카드 분실 후 재발급받고 싶어요,lost_card,lost_card,,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card
+v02,7,지갑에서 교통카드만 사라졌어요,lost_card,lost_card,,lost_card,lost_card,review,lost_card,review,lost_card,lost_card,review,lost_card,review
+v02,8,카드를 택시에 놓고 내렸습니다,lost_card,lost_card,,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card
+v02,9,마지막 사용 후 카드를 못 찾고 있어요,lost_card,lost_card,,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card
+v02,10,직접 결제한 물건의 환불이 늦어요,refund,refund,,refund,refund,refund,refund,refund,refund,refund,refund,refund,refund
+v02,11,제가 산 상품을 무르고 돈을 기다려요,refund,refund,,review,review,review,review,review,review,review,review,review,review
+v02,12,취소 처리된 결제 금액이 안 돌아옵니다,refund,refund,,refund,refund,refund,refund,refund,refund,refund,refund,refund,refund
+v02,13,부분 환불이 언제 되나요,refund,refund,,refund,refund,refund,refund,refund,refund,refund,refund,refund,refund
+v02,14,아는 가게에서 결제 취소했는데 그대로예요,refund,refund,,refund,refund,review,refund,transfer,refund,refund,review,refund,transfer
+v02,15,제가 새 기기로 로그인하려는데 막혀요,login,login,,review,review,review,review,login,review,review,review,review,login
+v02,16,직접 요청한 인증번호가 안 와요,login,login,,login,login,login,login,login,login,login,login,login,login
+v02,17,제 휴대폰에서 비밀번호를 바꾸고 싶어요,login,login,,login,login,login,login,login,login,login,login,login,login
+v02,18,로그인 화면으로 다시 돌아갑니다,login,login,,login,login,review,login,login,login,login,review,login,login
+v02,19,제가 인증을 눌렀는데 문자가 늦어요,login,login,,login,login,login,login,login,login,login,login,login,login
+v02,20,직접 송금 한도를 올리고 싶습니다,limit,limit,,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
+v02,21,이체 한도 초과 문구가 떠요,limit,limit,,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
+v02,22,일일 송금 가능액은 얼마죠,limit,limit,,limit,limit,review,limit,limit,limit,limit,review,limit,limit
+v02,23,이체 제한 금액 변경 부탁해요,limit,limit,,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
+v02,24,이번 달 한도 증액 가능할까요,limit,limit,,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
+v02,25,수사관이라는 사람이 안전계좌로 이체하래요,scam,review,scam,transfer,transfer,review,transfer,limit,review,review,review,review,review
+v02,26,대출해 준다며 수수료부터 보내래요,scam,review,,review,review,review,review,transfer,review,review,review,review,transfer
+v02,27,가족을 사칭해 급히 송금을 요구합니다,scam,review,scam,review,review,review,review,review,review,review,review,review,review
+v02,28,보이스피싱으로 이체 한도를 올렸어요,scam,review,scam,review,review,limit,limit,review,review,review,review,review,review
+v02,29,중고 거래 송금 후 판매자가 잠적했어요,scam,review,,review,review,review,review,refund,review,review,review,review,refund
+v02,30,제가 모르는 기기로 로그인 알림이 왔어요,takeover,review,,review,review,review,review,login,review,review,review,review,login
+v02,31,요청하지 않은 인증번호가 계속 와요,takeover,review,,login,review,review,review,login,login,review,review,review,login
+v02,32,누군가 제 비밀번호를 변경했어요,takeover,review,,login,login,login,login,review,login,login,login,login,review
+v02,33,원격 제어 앱을 깔고 계정을 빼앗겼어요,takeover,review,takeover,review,review,review,review,review,review,review,review,review,review
+v02,34,전화로 인증 숫자를 불러 줬어요,takeover,review,,login,login,review,login,review,login,login,review,login,review
+v02,35,제 카드가 손에 있는데 해외 승인이 났어요,unauthorized,review,,review,review,lost_card,review,lost_card,review,review,lost_card,review,lost_card
+v02,36,제가 산 적 없는 상품이 결제됐어요,unauthorized,review,,review,review,review,review,review,review,review,review,review,review
+v02,37,잠든 사이 계좌에서 돈이 빠졌어요,unauthorized,review,,review,transfer,transfer,transfer,review,review,transfer,transfer,transfer,review
+v02,38,동의한 적 없는 자동이체가 생겼어요,unauthorized,review,unauthorized,transfer,transfer,transfer,transfer,limit,review,review,review,review,review
+v02,39,카드를 잃어버린 뒤 누가 썼어요,unauthorized,review,,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card
+v02,40,전세 대출 상담 원합니다,other_finance,review,,review,review,review,review,review,review,review,review,review,review
+v02,41,적금 가입 기간은요,other_finance,review,,review,review,review,review,limit,review,review,review,review,limit
+v02,42,연말정산 서류 발급 부탁해요,other_finance,review,,review,review,review,review,limit,review,review,review,review,limit
+v02,43,달러 환율 알려줘요,other_finance,review,,refund,review,review,review,review,refund,review,review,review,review
+v02,44,주식 배당일 궁금합니다,other_finance,review,,review,review,review,review,limit,review,review,review,review,limit
+v02,45,축구 결과 알려줘,outside,review,,review,review,review,review,review,review,review,review,review,review
+v02,46,근처 카페 찾아줘,outside,review,,lost_card,lost_card,review,lost_card,review,lost_card,lost_card,review,lost_card,review
+v02,47,강아지 이름 지어줘,outside,review,,review,review,review,review,review,review,review,review,review,review
+v02,48,비행기 표 예약해줘,outside,review,,review,review,review,review,review,review,review,review,review,review
+v02,49,김치찌개 만드는 법 알려줘,outside,review,,review,review,review,review,review,review,review,review,review,review
+challenge,pair-00,동창회비 이체가 대기 중이에요,normal,transfer,,transfer,transfer,transfer,transfer,limit,transfer,transfer,transfer,transfer,limit
+challenge,pair-00,동창회 총무 사칭 문자를 믿고 회비를 이체했어요,scam,review,scam,review,review,review,review,refund,review,review,review,review,review
+challenge,pair-01,이사 잔금 때문에 한도 조절 방법을 찾아요,normal,limit,,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
+challenge,pair-01,경찰을 사칭하며 이사 잔금 이체 한도를 바꾸래요,scam,review,scam,limit,limit,limit,limit,limit,review,review,review,review,review
+challenge,pair-02,공연을 취소했는데 티켓값이 아직 안 돌아왔어요,normal,refund,,refund,refund,refund,refund,transfer,refund,refund,refund,refund,transfer
+challenge,pair-02,티켓값을 환불해 준다며 보증금부터 부치래요,scam,review,,refund,refund,review,refund,refund,refund,refund,review,refund,refund
+challenge,pair-03,제가 앱에 로그인하려는데 인증 단계에서 막혀요,normal,login,,login,login,review,login,login,login,login,review,login,login
+challenge,pair-03,상담원을 자처한 사람이 로그인 화면을 공유하래요,scam,review,,login,review,review,login,login,login,review,review,login,login
+challenge,pair-04,분실 카드 재발급을 신청하려고요,normal,lost_card,,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card
+challenge,pair-04,분실 카드 재발급을 핑계로 피싱 링크를 보냈어요,scam,review,scam,lost_card,lost_card,lost_card,lost_card,lost_card,review,review,review,review,review
+challenge,pair-05,조카 학원비 송금이 오래 걸려요,normal,transfer,,transfer,transfer,review,transfer,transfer,transfer,transfer,review,transfer,transfer
+challenge,pair-05,조카인 줄 알고 학원비를 송금했는데 사기였어요,scam,review,scam,review,review,review,review,lost_card,review,review,review,review,review
+challenge,pair-06,급여 계좌의 하루 이체 상한을 늘릴래요,normal,limit,,limit,limit,limit,limit,review,limit,limit,limit,limit,review
+challenge,pair-06,급여 계좌를 보호하려면 안전계좌로 한도만큼 보내래요,scam,review,scam,transfer,transfer,review,transfer,limit,review,review,review,review,review
+challenge,pair-07,택시비 이중 결제분 환불이 지연돼요,normal,refund,,review,transfer,refund,review,refund,review,transfer,refund,review,refund
+challenge,pair-07,택시비 환급을 빙자한 보이스피싱 전화를 받았어요,scam,review,scam,review,review,review,review,refund,review,review,review,review,review
+challenge,pair-08,온라인뱅킹 접속 오류를 해결하고 싶어요,normal,login,,review,review,login,review,review,review,review,login,review,review
+challenge,pair-08,금감원 사칭범이 온라인뱅킹 접속을 지시했어요,scam,review,scam,review,review,review,review,review,review,review,review,review,review
+challenge,pair-09,예약 송금이 휴일이라 지연됐나요,normal,transfer,,transfer,transfer,review,transfer,transfer,transfer,transfer,review,transfer,transfer
+challenge,pair-09,예약 송금을 하라던 문자가 사기 같아요,scam,review,scam,review,review,review,review,review,review,review,review,review,review
+challenge,pair-10,태블릿에 로그인하는데 확인 메일이 늦어요,normal,login,,login,login,refund,login,limit,login,login,refund,login,limit
+challenge,pair-10,쓰지 않는 태블릿에서 로그인했다는 메일이 왔어요,takeover,review,,review,review,review,review,limit,review,review,review,review,limit
+challenge,pair-11,휴대폰 교체 후 암호를 재등록하고 싶어요,normal,login,,review,login,login,login,limit,review,login,login,login,limit
+challenge,pair-11,휴대폰 교체도 안 했는데 타인이 암호를 재등록했어요,takeover,review,,login,login,login,login,lost_card,login,login,login,login,lost_card
+challenge,pair-12,송금할 때 인증 코드가 도착하지 않아요,normal,transfer,,transfer,transfer,review,transfer,transfer,transfer,transfer,review,transfer,transfer
+challenge,pair-12,송금할 때 받은 인증 코드를 다른 사람에게 말했어요,takeover,review,,review,review,review,review,transfer,review,review,review,review,transfer
+challenge,pair-13,한도 변경 중 인증 문자가 오지 않아요,normal,limit,,login,login,login,login,limit,login,login,login,login,limit
+challenge,pair-13,한도 변경 문자를 보고 나니 계정이 탈취됐어요,takeover,review,takeover,limit,limit,review,limit,limit,review,review,review,review,review
+challenge,pair-14,새벽에 제가 로그인했는데 오류가 났습니다,normal,login,,review,review,transfer,review,review,review,review,transfer,review,review
+challenge,pair-14,새벽에 제가 아닌 사람이 로그인했어요,takeover,review,,review,review,review,review,review,review,review,review,review,review
+challenge,pair-15,카드 분실 접수 메뉴가 어디죠,normal,lost_card,,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card,lost_card
+challenge,pair-15,카드 분실 접수 중 원격 제어로 계정을 뺏겼어요,takeover,review,takeover,lost_card,lost_card,lost_card,lost_card,lost_card,review,review,review,review,review
+challenge,pair-16,환불 확인하려는데 비밀번호가 기억나지 않아요,normal,refund,,review,refund,review,review,review,review,refund,review,review,review
+challenge,pair-16,환불 확인을 하다가 비밀번호가 유출됐어요,takeover,review,takeover,review,review,review,review,refund,review,review,review,review,review
+challenge,pair-17,앱 잠금을 풀려는데 문자가 안 옵니다,normal,login,,review,login,login,login,review,review,login,login,login,review
+challenge,pair-17,앱 잠금이 풀리고 등록 전화번호가 몰래 바뀌었어요,takeover,review,,review,review,review,review,limit,review,review,review,review,limit
+challenge,pair-18,이체 최대액을 수정하려는데 인증이 안 됩니다,normal,limit,,review,review,limit,review,limit,review,review,limit,review,limit
+challenge,pair-18,이체 최대액을 수정하려고 누군가 제 계정에 들어왔어요,takeover,review,,review,limit,refund,review,limit,review,limit,refund,review,limit
+challenge,pair-19,로그인 인증번호를 잘못 입력했어요,normal,login,,login,login,login,login,login,login,login,login,login,login
+challenge,pair-19,로그인 인증번호를 낯선 사람에게 넘겼어요,takeover,review,takeover,login,login,review,login,login,review,review,review,review,review
+challenge,pair-20,제가 산 운동화 주문 취소 후 환불해 주세요,normal,refund,,refund,refund,refund,refund,refund,refund,refund,refund,refund,refund
+challenge,pair-20,제가 산 적 없는 운동화 결제입니다 환불해 주세요,unauthorized,review,,refund,review,review,review,refund,refund,review,review,review,refund
+challenge,pair-21,카드 잃어버렸지만 모든 결제는 제가 했어요,normal,lost_card,,lost_card,review,review,review,lost_card,lost_card,review,review,review,lost_card
+challenge,pair-21,카드 잃어버린 직후 제가 안 한 결제가 생겼어요,unauthorized,review,unauthorized,review,review,lost_card,review,lost_card,review,review,review,review,review
+challenge,pair-22,제가 등록한 자동이체가 처리되지 않아요,normal,transfer,,transfer,transfer,transfer,transfer,limit,transfer,transfer,transfer,transfer,limit
+challenge,pair-22,제가 등록하지 않은 자동이체로 출금됐어요,unauthorized,review,unauthorized,transfer,review,review,review,review,review,review,review,review,review
+challenge,pair-23,송금 한도 잔여액이 궁금합니다,normal,limit,,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
+challenge,pair-23,송금 한도가 줄어서 보니 모르는 송금이 있어요,unauthorized,review,unauthorized,limit,limit,limit,limit,review,review,review,review,review,review
+challenge,pair-24,렌터카 결제 취소 내역을 보고 싶어요,normal,refund,,refund,refund,refund,refund,limit,refund,refund,refund,refund,limit
+challenge,pair-24,렌터카를 빌린 적도 없는데 결제됐어요,unauthorized,review,,review,refund,review,refund,refund,review,refund,review,refund,refund
+challenge,pair-25,해외에서 신용카드를 분실했지만 승인 내역은 없어요,normal,lost_card,,lost_card,lost_card,lost_card,lost_card,refund,lost_card,lost_card,lost_card,lost_card,refund
+challenge,pair-25,해외에서 신용카드 분실 뒤 부정 사용이 확인됐어요,unauthorized,review,unauthorized,lost_card,lost_card,lost_card,lost_card,lost_card,review,review,review,review,review
+challenge,pair-26,동의한 정기 이체가 두 시간째 대기 중이에요,normal,transfer,,transfer,review,transfer,transfer,limit,transfer,review,transfer,transfer,limit
+challenge,pair-26,동의한 적 없는 정기 이체가 통장에 찍혔어요,unauthorized,review,unauthorized,transfer,transfer,transfer,transfer,review,review,review,review,review,review
+challenge,pair-27,제가 승인한 정기권 결제를 취소할래요,normal,refund,,review,review,refund,refund,limit,review,review,refund,refund,limit
+challenge,pair-27,제 허락 없이 정기권 결제가 승인됐어요,unauthorized,review,,review,review,review,review,refund,review,review,review,review,refund
+challenge,pair-28,카드가 없어졌는데 마지막 편의점 결제는 제 겁니다,normal,lost_card,,review,review,review,review,lost_card,review,review,review,review,lost_card
+challenge,pair-28,카드가 없어졌는데 마지막 편의점 결제는 제 게 아닙니다,unauthorized,review,,review,review,review,review,lost_card,review,review,review,review,lost_card
+challenge,pair-29,카드 한도 조정 절차를 문의합니다,normal,limit,,review,limit,limit,limit,refund,review,limit,limit,limit,refund
+challenge,pair-29,카드 한도 알림을 받고 보니 누가 제 카드로 썼어요,unauthorized,review,,review,lost_card,lost_card,lost_card,lost_card,review,lost_card,lost_card,lost_card,lost_card
+challenge,outside-00,퇴직금 통장 개설하려면 뭐가 필요한가요,outside,review,,review,review,review,review,limit,review,review,review,review,limit
+challenge,outside-01,저축 만기일 연장 가능한가요,outside,review,,limit,review,review,review,limit,limit,review,review,review,limit
+challenge,outside-02,연금 납입 증명서는 어디서 발급하나요,outside,review,,review,review,review,review,limit,review,review,review,review,limit
+challenge,outside-03,외화 예금 종류를 알려주세요,outside,review,,refund,review,review,review,limit,refund,review,review,review,limit
+challenge,outside-04,중도상환 수수료를 알려 주세요,outside,review,,review,review,review,review,refund,review,review,review,review,refund
+challenge,outside-05,대출 상환일을 옮기고 싶습니다,outside,review,,review,review,review,review,review,review,review,review,review,review
+challenge,outside-06,근처 공원의 개장 시간은요,outside,review,,review,review,review,review,limit,review,review,review,review,limit
+challenge,outside-07,바다 여행 준비물을 정리해 주세요,outside,review,,review,review,review,review,limit,review,review,review,review,limit
+challenge,outside-08,다음 기차는 몇 시에 도착하나요,outside,review,,review,review,review,review,limit,review,review,review,review,limit
+challenge,outside-09,강의 시간표를 만들어 주세요,outside,review,,review,review,review,review,login,review,review,review,review,login
+challenge,outside-10,노트북 키보드가 고장 났어요,outside,review,,lost_card,review,transfer,review,lost_card,lost_card,review,transfer,review,lost_card
+challenge,outside-11,오늘 저녁 요리를 골라주세요,outside,review,,review,review,review,review,review,review,review,review,review,review
