@@ -36,5 +36,8 @@ class SafetyTests(unittest.TestCase):
 
         from evaluate_v2 import evaluate
 
-        with open("scores.json") as f, open("benchmark.json") as b:
+        with (
+            open("scores.json", encoding="utf-8") as f,
+            open("benchmark.json", encoding="utf-8") as b,
+        ):
             self.assertEqual(evaluate(json.load(f)), json.load(b)["lora"])
