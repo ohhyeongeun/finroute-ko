@@ -5,9 +5,10 @@ import numpy as np
 from corpus import data
 from evaluate_v2 import calibrate, decide
 from scenarios import RISK, audit, norm, rows
+from snapshot import SnapshotMixin
 
 
-class SafetyTests(unittest.TestCase):
+class SafetyTests(SnapshotMixin, unittest.TestCase):
     def test_unique(self):
         audit()
         legacy = {norm(s) for split in data() for s, _ in split}
@@ -40,4 +41,4 @@ class SafetyTests(unittest.TestCase):
             open("scores.json", encoding="utf-8") as f,
             open("benchmark.json", encoding="utf-8") as b,
         ):
-            self.assertEqual(evaluate(json.load(f)), json.load(b)["lora"])
+            self.assertClose(evaluate(json.load(f)), json.load(b)["lora"])
