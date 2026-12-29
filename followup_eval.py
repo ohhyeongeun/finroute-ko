@@ -2,6 +2,7 @@
 Run: python followup_eval.py ; python -m unittest test_followup_eval
 """
 
+import argparse
 import hashlib
 import json
 import platform
@@ -212,7 +213,7 @@ def texts():
     return pilot + [s for _, a, b in FRESH for s in (a, b)]
 
 
-def main():
+def main(replay_path="replay-v02.json", output_path="followup-results.json"):
     train, valid, legacy = data()
     pilot_dev, pilot_test = read_pilot()
     validation = [
@@ -233,7 +234,7 @@ def main():
     fresh_keys = [key(s) for _, a, b in FRESH for s in (a, b)]
     assert len(set(fresh_keys)) == len(fresh_keys)
     assert not (set(fresh_keys) & (seen | set(pilot_keys)))
-    saved = json.loads(Path("replay-v02.json").read_text(encoding="utf-8"))
+    saved = json.loads(Path(replay_path).read_text(encoding="utf-8"))
     saved_legacy = json.loads(Path("results.json").read_text(encoding="utf-8"))[
         "examples"
     ]
@@ -251,6 +252,7 @@ def main():
         pv, _ = score(model, pilot_dev)
         pq, pilot_p95 = score(model, pilot_test)
         out = {
+            "replay_file": str(replay_path),
             "environment": {
                 "python": platform.python_version(),
                 "platform": platform.platform(),
@@ -293,7 +295,7 @@ def main():
     out["fixture_sha256"] = hashlib.sha256(
         Path("pilot-korean.txt").read_text(encoding="utf-8").encode()
     ).hexdigest()
-    Path("followup-results.json").write_text(
+    Path(output_path).write_text(
         json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print("legacy verified:", out["legacy_matches"])
@@ -332,4 +334,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replay", default="replay-v02.json")
+    parser.add_argument("--output", default="followup-results.json")
+    args = parser.parse_args()
+    main(args.replay, args.output)
