@@ -1,0 +1,58 @@
+{
+ "scored": 300,
+ "normal": 150,
+ "risk": 142,
+ "seeds": 3,
+ "miss_ratio": 0.8,
+ "baseline": {
+  "normal_correct": 260,
+  "normal_wrong": 9,
+  "normal_review": 181,
+  "miss": 48,
+  "outside_auto": 2
+ },
+ "baseline_original": {
+  "normal_correct": 172,
+  "normal_wrong": 5,
+  "normal_review": 93,
+  "miss": 31,
+  "outside_auto": 2
+ },
+ "candidates": {
+  "retrain": {
+   "threshold": 0.42,
+   "risk_threshold": 0.56,
+   "review_threshold": 1.01,
+   "normal_correct": 264,
+   "normal_wrong": 8,
+   "normal_review": 178,
+   "miss": 34,
+   "outside_auto": 2,
+   "original": {
+    "normal_correct": 174,
+    "normal_wrong": 5,
+    "normal_review": 91,
+    "miss": 26,
+    "outside_auto": 2
+   }
+  },
+  "retrain_veto": {
+   "threshold": 0.36,
+   "risk_threshold": 0.5,
+   "review_threshold": 0.4,
+   "normal_correct": 261,
+   "normal_wrong": 9,
+   "normal_review": 180,
+   "miss": 19,
+   "outside_auto": 2,
+   "original": {
+    "normal_correct": 174,
+    "normal_wrong": 6,
+    "normal_review": 90,
+    "miss": 17,
+    "outside_auto": 2
+   }
+  }
+ },
+ "chosen": "retrain_veto"
+}
