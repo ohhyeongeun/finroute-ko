@@ -1,0 +1,18 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1060",
+  "torch": "2.7.0+cu126",
+  "vllm": "0.9.2",
+  "torch_replacements": true,
+  "n": 380,
+  "matched": 380,
+  "reasons": {
+    "model": 260,
+    "risk": 93,
+    "uncertain": 27
+  },
+  "scored_by_model": 287,
+  "max_abs_probability_delta": 0.01624453067779541,
+  "p50_ms": 88.49869999994553,
+  "p95_ms": 115.07789400002366,
+  "errors": []
+}
