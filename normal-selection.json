@@ -1,0 +1,40 @@
+{
+ "scored": 540,
+ "normal": 325,
+ "risk": 142,
+ "seeds": 3,
+ "baseline": {
+  "normal_correct": 399,
+  "normal_wrong": 51,
+  "normal_review": 525,
+  "miss": 21,
+  "outside_auto": 17
+ },
+ "baseline_original": {
+  "normal_correct": 247,
+  "normal_wrong": 22,
+  "normal_review": 181,
+  "miss": 21,
+  "outside_auto": 2
+ },
+ "candidates": {
+  "retrain_lora": {
+   "threshold": 0.36,
+   "risk_threshold": 0.34,
+   "review_threshold": 0.48,
+   "normal_correct": 544,
+   "normal_wrong": 25,
+   "normal_review": 406,
+   "miss": 19,
+   "outside_auto": 16,
+   "original": {
+    "normal_correct": 286,
+    "normal_wrong": 11,
+    "normal_review": 153,
+    "miss": 19,
+    "outside_auto": 1
+   }
+  }
+ },
+ "chosen": "retrain_lora"
+}

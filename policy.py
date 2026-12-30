@@ -7,6 +7,7 @@ import numpy as np
 
 from corpus import LABELS
 from denial import DENIAL
+from everyday import EVERYDAY
 from pairs import TRAIN, flatten, groups
 from recall import RECALL
 from scenarios import RISK, rows
@@ -15,6 +16,7 @@ from select_policy import guard, linear
 REVIEW = LABELS.index("review")
 SELECTION = "denial-selection.json"
 RECALL_SELECTION = "recall-selection.json"
+NORMAL_SELECTION = "normal-selection.json"
 
 
 def guard_rows(extra=()):
@@ -91,5 +93,21 @@ def recall():
         chosen["risk_threshold"],
         guard(*zip(*guard_rows(extra))),
         linear(*zip(*groups()[0] + flatten(extra))),
+        chosen["review_threshold"],
+    )
+
+
+def normal():
+    """Policy from select_normal.py. Only for the adapter from train_normal.py."""
+    selection = json.loads(Path(NORMAL_SELECTION).read_text(encoding="utf-8"))
+    if selection["chosen"] != "retrain_lora":
+        raise ValueError("unsupported selection")
+    chosen = selection["candidates"]["retrain_lora"]
+    extra = [*DENIAL, *RECALL]
+    return Policy(
+        chosen["threshold"],
+        chosen["risk_threshold"],
+        guard(*zip(*guard_rows(extra) + [(s, False) for s, _ in EVERYDAY])),
+        linear(*zip(*groups()[0] + flatten(extra) + EVERYDAY)),
         chosen["review_threshold"],
     )
