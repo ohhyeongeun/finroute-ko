@@ -8,7 +8,7 @@ from confirm2 import confirm2_cases
 from corpus import data
 from cycle import reserved
 from denial import DENIAL
-from evaluate_denial import RESULT, SCORES, SELECTION, analyze
+from evaluate_denial import RESULT, SCORES, SELECTION, analyze, tests
 from followup_eval import texts as followup_texts
 from pairs import flatten, groups
 from scenarios import norm
@@ -21,7 +21,9 @@ def load(path):
 
 class Denial(SnapshotMixin, unittest.TestCase):
     def test_recorded_result(self):
-        self.assertClose(analyze(load(SCORES), load(SELECTION)), load(RESULT))
+        self.assertClose(
+            analyze(load(SCORES), load(SELECTION), tests(), "confirm2"), load(RESULT)
+        )
 
     def test_failed_policy_is_recorded_as_failed(self):
         self.assertFalse(load(RESULT)["passed"])

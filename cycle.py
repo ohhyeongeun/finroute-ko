@@ -13,6 +13,7 @@ from backbone import REV, Backbone, logits
 from challenge import cases
 from confirm import confirm_cases
 from confirm2 import confirm2_cases
+from confirm3 import confirm3_cases
 from corpus import data
 from denial import DENIAL
 from experiment import Adapter
@@ -62,7 +63,9 @@ def reserved():
     texts += [s for split in data() for s, _ in split]
     texts += [s for _, s, _, _ in cases()]
     texts += followup_texts()
-    texts += [s for _, s, _, _ in (*confirm_cases(), *confirm2_cases())]
+    texts += [
+        s for _, s, _, _ in (*confirm_cases(), *confirm2_cases(), *confirm3_cases())
+    ]
     texts += [s for s, _ in flatten(DENIAL)]
     return set(map(norm, texts))
 

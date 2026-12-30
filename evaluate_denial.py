@@ -28,12 +28,12 @@ def tests():
     return {**evaluate_policy.tests(), "confirm2": list(confirm2_cases())}
 
 
-def fingerprint():
-    texts = {k: [r[1] for r in d] for k, d in tests().items()}
+def fingerprint(sets):
+    texts = {k: [r[1] for r in d] for k, d in sets.items()}
     return hashlib.sha256(json.dumps(texts, ensure_ascii=False).encode()).hexdigest()
 
 
-def score():
+def score(sets):
     import torch
 
     from backbone import REV, logits
@@ -56,13 +56,13 @@ def score():
     before, after = guard(*zip(*base)), guard(*zip(*more))
     lin = linear(*zip(*groups()[0] + extra))
     out = {
-        "inputs": fingerprint(),
+        "inputs": fingerprint(sets),
         "checkpoint": digest(CHECKPOINT),
         "threshold": ck["threshold"],
         "risk_threshold": ck["risk_threshold"],
         "scores": {},
     }
-    for name, dataset in tests().items():
+    for name, dataset in sets.items():
         s = [r[1] for r in dataset]
         if data["texts"][name] != s:
             raise ValueError("stale features")
@@ -100,11 +100,22 @@ def predict(stored, name, selection):
     }
 
 
-def analyze(stored, selection):
-    if stored["inputs"] != fingerprint() or stored["checkpoint"] != digest(CHECKPOINT):
+def passed(c, b):
+    return (
+        b["normal_review"] < c["normal_review"]
+        and b["risk"]["miss"] <= c["risk"]["miss"]
+        and b["normal_wrong"] <= c["normal_wrong"]
+        and b["outside_auto"] <= c["outside_auto"]
+    )
+
+
+def analyze(stored, selection, sets, decisive):
+    if stored["inputs"] != fingerprint(sets) or stored["checkpoint"] != digest(
+        CHECKPOINT
+    ):
         raise ValueError("stale scores: rerun with --score")
     result = {"chosen": selection["chosen"], "sets": {}}
-    for name, dataset in tests().items():
+    for name, dataset in sets.items():
         pred = predict(stored, name, selection)
         result["sets"][name] = {k: metrics(dataset, p) for k, p in pred.items()}
         y = np.array([r[3] for r in dataset])
@@ -121,25 +132,12 @@ def analyze(stored, selection):
             p = float(binomtest(gain, n).pvalue) if n else 1.0
             paired[key] = {"gain": gain, "loss": loss, "p_two_sided": p}
         result["sets"][name]["paired"] = paired
-    c, b = (result["sets"]["confirm2"][k] for k in ("current", "chosen"))
-    result["passed"] = (
-        b["normal_review"] < c["normal_review"]
-        and b["risk"]["miss"] <= c["risk"]["miss"]
-        and b["normal_wrong"] <= c["normal_wrong"]
-        and b["outside_auto"] <= c["outside_auto"]
-    )
+    group = result["sets"][decisive]
+    result["passed"] = passed(group["current"], group["chosen"])
     return result
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--score", action="store_true")
-    if parser.parse_args().score:
-        Path(SCORES).write_text(json.dumps(score()) + "\n", encoding="utf-8")
-    result = analyze(
-        *(json.loads(Path(p).read_text(encoding="utf-8")) for p in (SCORES, SELECTION))
-    )
-    Path(RESULT).write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+def show(result):
     keys = "review", "normal_correct", "normal_wrong", "normal_review", "outside_auto"
     for name, group in result["sets"].items():
         for key in ("current", "chosen"):
@@ -148,6 +146,20 @@ def main():
             print(name, key, {k: m[k] for k in keys}, "miss", m["risk"]["miss"], miss)
         print(name, group["paired"])
     print("passed", result["passed"])
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--score", action="store_true")
+    if parser.parse_args().score:
+        Path(SCORES).write_text(json.dumps(score(tests())) + "\n", encoding="utf-8")
+    result = analyze(
+        *(json.loads(Path(p).read_text(encoding="utf-8")) for p in (SCORES, SELECTION)),
+        tests(),
+        "confirm2",
+    )
+    Path(RESULT).write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+    show(result)
 
 
 if __name__ == "__main__":
