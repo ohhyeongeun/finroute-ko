@@ -14,13 +14,16 @@ from challenge import cases
 from confirm import confirm_cases
 from confirm2 import confirm2_cases
 from confirm3 import confirm3_cases
+from confirm4 import confirm4_cases
+from confirm5 import confirm5_cases
 from corpus import data
 from denial import DENIAL
 from experiment import Adapter
 from followup_eval import texts as followup_texts
 from general import ITEMS, prompts
 from pairs import flatten, groups
-from policy import denial
+from policy import recall
+from recall import RECALL
 from scenarios import RISK, norm, rows
 
 BASE = "fp_sft90.pt"
@@ -64,9 +67,17 @@ def reserved():
     texts += [s for _, s, _, _ in cases()]
     texts += followup_texts()
     texts += [
-        s for _, s, _, _ in (*confirm_cases(), *confirm2_cases(), *confirm3_cases())
+        s
+        for f in (
+            confirm_cases,
+            confirm2_cases,
+            confirm3_cases,
+            confirm4_cases,
+            confirm5_cases,
+        )
+        for _, s, _, _ in f()
     ]
-    texts += [s for s, _ in flatten(DENIAL)]
+    texts += [s for s, _ in flatten([*DENIAL, *RECALL])]
     return set(map(norm, texts))
 
 
@@ -105,7 +116,7 @@ def cycle(root, path):
         or ds != [r for split in groups() for r in split]
     ):
         raise ValueError("stale cache")
-    policy = denial()
+    policy = recall()
     m = Adapter()
     m.load_state_dict(ck["state"])
     candidate = copy.deepcopy(m)

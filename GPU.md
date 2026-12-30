@@ -1,6 +1,6 @@
 # GPU 검증 · vLLM, 재학습, QLoRA
 
-2026-12-30, GTX 1060 6GB(드라이버 582.78, WSL2 Ubuntu) 한 대에서 실행했다. 기본 정책은 [RECHECK.md](RECHECK.md)의 보강 정책이다.
+2026-12-30, GTX 1060 6GB(드라이버 582.78, WSL2 Ubuntu) 한 대에서 실행했다. 실행 당시 기본 정책은 [RECHECK.md](RECHECK.md)의 보강 정책이었고, [이후 바뀐 정책](RISK-RECALL2.md)으로는 다시 실행하지 않았다.
 
 ## vLLM
 

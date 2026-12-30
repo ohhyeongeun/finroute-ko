@@ -12,6 +12,7 @@ from confirm2 import confirm2_cases
 from confirm3 import confirm3_cases
 from corpus import LABELS
 from engine import VllmRouter
+from policy import denial
 
 
 def load(path):
@@ -48,7 +49,7 @@ def patch_old_gpu():
 
 def main():
     patched = patch_old_gpu()
-    router = VllmRouter()
+    router = VllmRouter(denial)  # the policy these records were made with
     router.route("준비 요청입니다")
     captured = []
     classify = router.policy.classify
