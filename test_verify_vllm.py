@@ -4,7 +4,8 @@ from pathlib import Path
 
 import torch
 
-from verify_vllm import write_cache
+from evaluate_normal import tests
+from verify_vllm import RUNS, records, write_cache
 
 
 class VllmCheck(unittest.TestCase):
@@ -24,6 +25,29 @@ class VllmCheck(unittest.TestCase):
         r = json.loads(Path("vllm-result.json").read_text(encoding="utf-8"))
         self.assertEqual((r["matched"], r["n"], r["errors"]), (380, 380, []))
         self.assertEqual(sum(r["reasons"].values()), r["n"])
+
+    def test_recorded_run_of_the_default_policy(self):
+        """The two differences sit on the cutoff, within the CPU/GPU score drift."""
+        r = json.loads(Path("vllm-normal-result.json").read_text(encoding="utf-8"))
+        self.assertEqual((r["matched"], r["n"]), (1498, 1500))
+        stored = json.loads(Path("normal-scores.json").read_text(encoding="utf-8"))
+        cutoff = stored["cutoffs"]["chosen"][0]
+        top = {
+            row[1]: max(p)
+            for name, cases in tests().items()
+            for row, p in zip(cases, stored["scores"][name]["chosen"]["prob"])
+        }
+        self.assertEqual(len(r["errors"]), 2)
+        for e in r["errors"]:
+            self.assertEqual((e["got"], e["reason"]), ("review", "uncertain"))
+            # The policy averages the LoRA score with TF-IDF, which halves the drift.
+            drift = e["probability_delta"] / 2
+            self.assertLess(top[e["text"]] - cutoff, drift)
+
+    def test_every_run_has_complete_records(self):
+        for name, n in (("normal", 1500), ("denial", 380)):
+            texts, want, scores = records(RUNS[name][2])
+            self.assertEqual((len(texts), len(want), len(scores)), (n, n, n))
 
 
 if __name__ == "__main__":

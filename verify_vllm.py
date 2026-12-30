@@ -1,5 +1,6 @@
 """Compare the vLLM route on a GPU with the recorded CPU probabilities and decisions."""
 
+import argparse
 import json
 import time
 from functools import partial
@@ -10,9 +11,34 @@ import torch
 
 from confirm2 import confirm2_cases
 from confirm3 import confirm3_cases
+from confirm4 import confirm4_cases
+from confirm5 import confirm5_cases
+from confirm6 import confirm6_cases
 from corpus import LABELS
 from engine import VllmRouter
-from policy import denial
+from policy import denial, normal
+
+NEW = "normal-result.json", "normal-scores.json"
+# policy, output, then (set, requests, recorded decisions, recorded probabilities)
+RUNS = {
+    "normal": (
+        normal,
+        "vllm-normal-result.json",
+        (
+            ("confirm4", confirm4_cases, *NEW),
+            ("confirm5", confirm5_cases, *NEW),
+            ("confirm6", confirm6_cases, *NEW),
+        ),
+    ),
+    "denial": (
+        denial,
+        "vllm-result.json",
+        (
+            ("confirm2", confirm2_cases, "denial-result.json", "denial-scores.json"),
+            ("confirm3", confirm3_cases, "recheck-result.json", "recheck-scores.json"),
+        ),
+    ),
+}
 
 
 def load(path):
@@ -47,9 +73,22 @@ def patch_old_gpu():
     return True
 
 
+def records(sets):
+    texts, want, scores = [], [], []
+    for name, cases, result, stored in sets:
+        texts += [text for _, text, _, _ in cases()]
+        want += load(result)["sets"][name]["chosen"]["predictions"]
+        p = load(stored)["scores"][name]
+        scores += p.get("chosen", p)["lora"]
+    return texts, want, scores
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--policy", choices=RUNS, default="normal")
+    policy, output, sets = RUNS[parser.parse_args().policy]
     patched = patch_old_gpu()
-    router = VllmRouter(denial)  # the policy these records were made with
+    router = VllmRouter(policy)
     router.route("준비 요청입니다")
     captured = []
     classify = router.policy.classify
@@ -59,14 +98,7 @@ def main():
         return classify(text, p)
 
     router.policy.classify = capture
-    texts, want, scores = [], [], []
-    for name, cases, result, stored in (
-        ("confirm2", confirm2_cases(), "denial-result.json", "denial-scores.json"),
-        ("confirm3", confirm3_cases(), "recheck-result.json", "recheck-scores.json"),
-    ):
-        texts += [text for _, text, _, _ in cases]
-        want += load(result)["sets"][name]["chosen"]["predictions"]
-        scores += load(stored)["scores"][name]["lora"]
+    texts, want, scores = records(sets)
     errors, deltas, times, reasons = [], [], [], {}
     for text, expected, p in zip(texts, want, scores, strict=True):
         captured.clear()
@@ -78,7 +110,13 @@ def main():
             deltas.append(max(abs(a - b) for a, b in zip(captured[0], p, strict=True)))
         if label != LABELS[expected]:
             errors.append(
-                {"text": text, "got": label, "reason": reason, "want": LABELS[expected]}
+                {
+                    "text": text,
+                    "got": label,
+                    "reason": reason,
+                    "want": LABELS[expected],
+                    "probability_delta": deltas[-1] if captured else None,
+                }
             )
     report = {
         "gpu": torch.cuda.get_device_name(0),
@@ -94,7 +132,7 @@ def main():
         "p95_ms": quantile(times, 0.95),
         "errors": errors,
     }
-    Path("vllm-result.json").write_text(
+    Path(output).write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))
