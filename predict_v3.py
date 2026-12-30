@@ -7,16 +7,29 @@ import torch
 from backbone import REV, Backbone, logits
 from experiment import Adapter
 from features_v3 import quantize
-from policy import denial, recall, v03
+from policy import denial, normal, recall, v03
 
 
 class GuardedRouter:
-    def __init__(self, mode="fp", method="sft90", policy=None):
-        """policy: "recall" (default for fp/sft90, the only pair it was tested on), "denial" or "v03"."""
+    def __init__(self, mode="fp", method=None, policy=None):
+        """Default: the "normal" policy with its own adapter, fp_normal.pt.
+
+        "recall" and "denial" were tested with fp/sft90 only. Other adapters use "v03".
+        """
+        if policy is None:
+            if mode == "fp" and method is None:
+                policy = "normal"
+            else:
+                policy = "recall" if (mode, method) == ("fp", "sft90") else "v03"
+        if policy == "normal":
+            if mode != "fp" or method is not None:
+                raise ValueError("the normal policy has its own adapter")
+            method = "normal"
+        method = method or "sft90"
         checkpoint = torch.load(f"{mode}_{method}.pt", weights_only=True)
         assert checkpoint["mode"] == mode and checkpoint["revision"] == REV
-        policy = policy or ("recall" if (mode, method) == ("fp", "sft90") else "v03")
         self.policy = {
+            "normal": normal,
             "recall": recall,
             "denial": denial,
             "v03": lambda: v03(checkpoint),
@@ -41,8 +54,8 @@ class GuardedRouter:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["fp", "nf4"], default="fp")
-    parser.add_argument("--method", choices=["sft60", "sft90", "dpo"], default="sft90")
-    parser.add_argument("--policy", choices=["recall", "denial", "v03"])
+    parser.add_argument("--method", choices=["sft60", "sft90", "dpo"])
+    parser.add_argument("--policy", choices=["normal", "recall", "denial", "v03"])
     args = parser.parse_args()
     router = GuardedRouter(args.mode, args.method, args.policy)
     print(router.route(input("가상 문의 > ")))

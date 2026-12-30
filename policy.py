@@ -84,7 +84,7 @@ def denial():
 
 
 def recall():
-    """Policy from select_recall.py: denial() plus the recall pairs. The default; see RISK-RECALL2.md."""
+    """Policy from select_recall.py: denial() plus the recall pairs. The earlier default; see RISK-RECALL2.md."""
     selection = json.loads(Path(RECALL_SELECTION).read_text(encoding="utf-8"))
     chosen = selection["candidates"][selection["chosen"]]
     extra = [*DENIAL, *RECALL]
@@ -98,7 +98,10 @@ def recall():
 
 
 def normal():
-    """Policy from select_normal.py. Only for the adapter from train_normal.py."""
+    """Policy from select_normal.py. The default; see NORMAL-REVIEW2.md.
+
+    Only for the adapter from train_normal.py, fp_normal.pt.
+    """
     selection = json.loads(Path(NORMAL_SELECTION).read_text(encoding="utf-8"))
     if selection["chosen"] != "retrain_lora":
         raise ValueError("unsupported selection")

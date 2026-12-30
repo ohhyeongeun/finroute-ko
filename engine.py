@@ -1,31 +1,47 @@
 """Optional offline vLLM engine for the merged FP32 adapter."""
 
+import argparse
+from pathlib import Path
+
 import torch
 
 from backbone import REV, Backbone
-from policy import recall
+from policy import normal
+
+ADAPTER = "fp_normal.pt"
+OLD_ADAPTER = "fp_sft90.pt"  # for the denial and recall policies
+MARKER = Path("runtime/merged/adapter.txt")
 
 
-def checkpoint():
-    c = torch.load("fp_sft90.pt", weights_only=True)
+def checkpoint(path=ADAPTER):
+    c = torch.load(path, weights_only=True)
     if c["revision"] != REV or c["mode"] != "fp":
         raise ValueError("wrong checkpoint")
     return c
 
 
 @torch.no_grad()
-def export():
+def export(path=ADAPTER):
     n = Backbone()
-    state = checkpoint()["state"]
+    state = checkpoint(path)["state"]
     n.lm.model.layers[-1].mlp.down_proj.weight.add_(
         state["b.weight"] @ state["a.weight"]
     )
     n.lm.save_pretrained("runtime/merged")
     n.tok.save_pretrained("runtime/merged")
+    MARKER.write_text(path, encoding="utf-8")
+
+
+def check_merged(policy):
+    """A policy is only valid with the adapter it was evaluated with."""
+    want = ADAPTER if policy is normal else OLD_ADAPTER
+    if not MARKER.is_file() or MARKER.read_text(encoding="utf-8") != want:
+        raise ValueError(f"run: python engine.py --adapter {want}")
 
 
 class VllmRouter:
-    def __init__(self, policy=recall):
+    def __init__(self, policy=normal):
+        check_merged(policy)
         from vllm import LLM, SamplingParams
 
         self.net = LLM(model="runtime/merged", max_model_len=1024, dtype="auto")
@@ -64,4 +80,6 @@ class VllmRouter:
 
 
 if __name__ == "__main__":
-    export()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--adapter", choices=[ADAPTER, OLD_ADAPTER], default=ADAPTER)
+    export(parser.parse_args().adapter)

@@ -42,6 +42,7 @@
 
 ## 적용
 
+- 이 정책은 이후 [정상 문의 검토 줄이기](NORMAL-REVIEW2.md)로 다시 바뀌었다. 아래는 당시 기록이다.
 - CPU 라우터, vLLM 경로, 재학습 승격 검사의 기본 정책을 `policy.recall()`로 바꿨다. FP32·SFT90 조합에만 적용하며 NF4와 다른 학습 방식은 v0.3 정책을 그대로 쓴다.
 - 예전 정책은 `python predict_v3.py --policy denial` 또는 `--policy v03`으로 실행한다.
 - 바꾼 기본 라우터로 평가 문장 1,340건을 실제 모델까지 거쳐 처리했고 기록된 판정과 모두 같았다.
@@ -54,7 +55,6 @@
 python export_features.py          # 실제 모델 특징 추출
 python evaluate_recall2.py --score # 저장된 특징으로 채점
 python evaluate_recall2.py         # 저장된 점수로 집계만 다시 계산
-python verify_policy.py            # 기본 라우터로 1,340건을 실제 처리해 기록과 대조
 ~~~
 
 특징 추출과 채점은 ASUS PC의 WSL2 Ubuntu CPU에서 했다.

@@ -4,8 +4,7 @@ from pathlib import Path
 
 import torch
 
-from backbone import REV
-from cycle import BASE, status
+from cycle import BASE, load, status
 from experiment import Adapter
 from predict_v3 import GuardedRouter
 
@@ -23,9 +22,7 @@ class LiveRouter:
             return
         if selected != BASE and Path(selected).resolve().parent != self.root.resolve():
             raise ValueError("invalid release path")
-        ck = torch.load(selected, weights_only=True)
-        if ck["revision"] != REV or ck["mode"] != "fp":
-            raise ValueError("incompatible adapter")
+        ck = load(selected)
         adapter = Adapter()
         adapter.load_state_dict(ck["state"])
         if not all(torch.isfinite(p).all() for p in adapter.parameters()):
