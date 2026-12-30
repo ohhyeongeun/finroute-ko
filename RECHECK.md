@@ -2,7 +2,7 @@
 
 2026년 12월 30일 · [평가 결과](recheck-result.json) · [새 문장](confirm3.py) · [정책 선택](denial-selection.json)
 
-[위험 표현 보강 실험](RISK-DENIAL.md)에서 범위 밖 문의 1건 차이로 떨어진 정책을 새 문장 240건으로 다시 확인했다. **정책과 합격 기준은 바꾸지 않았고, 이번에는 통과했다.** 통과 후 기본 라우터에 [적용](#적용)했다.
+[위험 표현 보강 실험](RISK-DENIAL.md)에서 범위 밖 문의 1건 차이로 떨어진 정책을 새 문장 240건으로 다시 확인했다. **정책과 합격 기준은 바꾸지 않았고, 이번에는 통과했다.** 통과 후 기본 라우터에 [적용](#적용)했다. 지금의 기본 정책은 [위험 누락 재확인](RISK-RECALL2.md)에서 다시 바뀌었다.
 
 새 문장은 정상 60건, 위험 60건, 범위 밖 120건이다. 범위 밖의 절반은 “마이너스 통장 한도는 소득의 몇 배예요”처럼 다섯 업무와 단어가 겹치는 금융 문의다. 문장을 커밋 `74bd67b`로 고정한 뒤 한 번 채점했고, 채점 직전에 지난 실험의 판정이 그대로 재현되는 것을 확인했다.
 
@@ -41,7 +41,6 @@
 python export_features.py           # 실제 모델 특징 추출
 python evaluate_recheck.py --score  # 지난 판정 재현 확인 후 채점
 python evaluate_recheck.py          # 저장된 점수로 집계만 다시 계산
-python verify_policy.py             # 기본 라우터로 380건을 실제 처리해 기록과 대조
 ~~~
 
 특징은 [GitHub 호스팅 Linux CPU](https://github.com/ohhyeongeun/finroute-ko/actions/runs/52564941839)에서 추출했고 채점은 Windows CPU에서 했다.

@@ -7,16 +7,20 @@ import torch
 from backbone import REV, Backbone, logits
 from experiment import Adapter
 from features_v3 import quantize
-from policy import denial, v03
+from policy import denial, recall, v03
 
 
 class GuardedRouter:
     def __init__(self, mode="fp", method="sft90", policy=None):
-        """policy: "denial" (default for fp/sft90, the only pair it was tested on) or "v03"."""
+        """policy: "recall" (default for fp/sft90, the only pair it was tested on), "denial" or "v03"."""
         checkpoint = torch.load(f"{mode}_{method}.pt", weights_only=True)
         assert checkpoint["mode"] == mode and checkpoint["revision"] == REV
-        policy = policy or ("denial" if (mode, method) == ("fp", "sft90") else "v03")
-        self.policy = {"denial": denial, "v03": lambda: v03(checkpoint)}[policy]()
+        policy = policy or ("recall" if (mode, method) == ("fp", "sft90") else "v03")
+        self.policy = {
+            "recall": recall,
+            "denial": denial,
+            "v03": lambda: v03(checkpoint),
+        }[policy]()
         self.adapter = Adapter()
         self.adapter.load_state_dict(checkpoint["state"])
         self.net = Backbone()
@@ -38,7 +42,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["fp", "nf4"], default="fp")
     parser.add_argument("--method", choices=["sft60", "sft90", "dpo"], default="sft90")
-    parser.add_argument("--policy", choices=["denial", "v03"])
+    parser.add_argument("--policy", choices=["recall", "denial", "v03"])
     args = parser.parse_args()
     router = GuardedRouter(args.mode, args.method, args.policy)
     print(router.route(input("가상 문의 > ")))

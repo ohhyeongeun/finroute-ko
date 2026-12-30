@@ -3,7 +3,7 @@
 import torch
 
 from backbone import REV, Backbone
-from policy import denial
+from policy import recall
 
 
 def checkpoint():
@@ -25,7 +25,7 @@ def export():
 
 
 class VllmRouter:
-    def __init__(self):
+    def __init__(self, policy=recall):
         from vllm import LLM, SamplingParams
 
         self.net = LLM(model="runtime/merged", max_model_len=1024, dtype="auto")
@@ -34,7 +34,7 @@ class VllmRouter:
         self.params = SamplingParams(
             max_tokens=1, temperature=1, logprobs=6, allowed_token_ids=self.ids
         )
-        self.policy = denial()
+        self.policy = policy()
 
     def route(self, s):
         if not s.strip() or len(s) > 200 or "<|" in s:

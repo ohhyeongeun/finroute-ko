@@ -22,7 +22,7 @@ from experiment import Adapter
 from followup_eval import texts as followup_texts
 from general import ITEMS, prompts
 from pairs import flatten, groups
-from policy import denial
+from policy import recall
 from recall import RECALL
 from scenarios import RISK, norm, rows
 
@@ -116,7 +116,7 @@ def cycle(root, path):
         or ds != [r for split in groups() for r in split]
     ):
         raise ValueError("stale cache")
-    policy = denial()
+    policy = recall()
     m = Adapter()
     m.load_state_dict(ck["state"])
     candidate = copy.deepcopy(m)

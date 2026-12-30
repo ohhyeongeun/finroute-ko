@@ -68,7 +68,7 @@ def v03(checkpoint):
 
 
 def denial():
-    """Policy from RISK-DENIAL.md that passed RECHECK.md. Evaluated with fp_sft90 only."""
+    """Policy from RISK-DENIAL.md that passed RECHECK.md. The earlier default. Evaluated with fp_sft90 only."""
     selection = json.loads(Path(SELECTION).read_text(encoding="utf-8"))
     if selection["chosen"] != "guard_blend":
         raise ValueError("unsupported selection")
@@ -82,7 +82,7 @@ def denial():
 
 
 def recall():
-    """Policy from select_recall.py: denial() plus the recall pairs. See RISK-RECALL.md."""
+    """Policy from select_recall.py: denial() plus the recall pairs. The default; see RISK-RECALL2.md."""
     selection = json.loads(Path(RECALL_SELECTION).read_text(encoding="utf-8"))
     chosen = selection["candidates"][selection["chosen"]]
     extra = [*DENIAL, *RECALL]
