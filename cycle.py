@@ -16,17 +16,30 @@ from confirm2 import confirm2_cases
 from confirm3 import confirm3_cases
 from confirm4 import confirm4_cases
 from confirm5 import confirm5_cases
+from confirm6 import confirm6_cases
 from corpus import data
 from denial import DENIAL
+from everyday import EVERYDAY
 from experiment import Adapter
 from followup_eval import texts as followup_texts
 from general import ITEMS, prompts
 from pairs import flatten, groups
-from policy import recall
+from policy import normal
 from recall import RECALL
 from scenarios import RISK, norm, rows
 
-BASE = "fp_sft90.pt"
+BASE = "fp_normal.pt"
+
+
+def load(path):
+    """Read an adapter that the default policy may use."""
+    ck = torch.load(path, weights_only=True)
+    if ck["revision"] != REV or ck["mode"] != "fp":
+        raise ValueError("incompatible adapter")
+    # Adapters derived from fp_sft90.pt still carry the v0.3 cutoffs.
+    if "threshold" in ck:
+        raise ValueError("adapter predates the default policy: remove runtime/")
+    return ck
 
 
 def write_pointer(root, active, previous):
@@ -74,10 +87,11 @@ def reserved():
             confirm3_cases,
             confirm4_cases,
             confirm5_cases,
+            confirm6_cases,
         )
         for _, s, _, _ in f()
     ]
-    texts += [s for s, _ in flatten([*DENIAL, *RECALL])]
+    texts += [s for s, _ in flatten([*DENIAL, *RECALL]) + EVERYDAY]
     return set(map(norm, texts))
 
 
@@ -103,20 +117,18 @@ def cycle(root, path):
     batch = json.loads(Path(path).read_text(encoding="utf-8"))
     validate(batch)
     state = status(root)
-    ck = torch.load(state["active"], weights_only=True)
+    ck = load(state["active"])
     train, val, *_ = groups()
     rev, ds, x, h, scale, head, eps = torch.load("fp.pt", weights_only=True)
     gr, qs, gx, gh, _, _, _ = torch.load("general.pt", weights_only=True)
     if (
         rev != REV
-        or ck["revision"] != REV
-        or ck["mode"] != "fp"
         or gr != REV
         or qs != prompts()
         or ds != [r for split in groups() for r in split]
     ):
         raise ValueError("stale cache")
-    policy = recall()
+    policy = normal()
     m = Adapter()
     m.load_state_dict(ck["state"])
     candidate = copy.deepcopy(m)
