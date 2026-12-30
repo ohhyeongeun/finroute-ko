@@ -16,6 +16,7 @@ from confirm2 import confirm2_cases
 from confirm3 import confirm3_cases
 from confirm4 import confirm4_cases
 from confirm5 import confirm5_cases
+from confirm6 import confirm6_cases
 from corpus import data
 from denial import DENIAL
 from experiment import Adapter
@@ -74,6 +75,7 @@ def reserved():
             confirm3_cases,
             confirm4_cases,
             confirm5_cases,
+            confirm6_cases,
         )
         for _, s, _, _ in f()
     ]
