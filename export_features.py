@@ -10,6 +10,7 @@ from confirm3 import confirm3_cases
 from confirm4 import confirm4_cases
 from denial import DENIAL
 from pairs import flatten, groups
+from recall import RECALL
 
 
 def split_texts():
@@ -22,6 +23,7 @@ def split_texts():
         "challenge": [s for _, s, _, _ in cases()],
         "confirm": [s for _, s, _, _ in confirm_cases()],
         "denial": [s for s, _ in flatten(DENIAL)],
+        "recall": [s for s, _ in flatten(RECALL)],
         "confirm2": [s for _, s, _, _ in confirm2_cases()],
         "confirm3": [s for _, s, _, _ in confirm3_cases()],
         "confirm4": [s for _, s, _, _ in confirm4_cases()],

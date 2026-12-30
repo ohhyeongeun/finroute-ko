@@ -8,11 +8,13 @@ import numpy as np
 from corpus import LABELS
 from denial import DENIAL
 from pairs import TRAIN, flatten, groups
+from recall import RECALL
 from scenarios import RISK, rows
 from select_policy import guard, linear
 
 REVIEW = LABELS.index("review")
 SELECTION = "denial-selection.json"
+RECALL_SELECTION = "recall-selection.json"
 
 
 def guard_rows(extra=()):
@@ -23,11 +25,15 @@ def guard_rows(extra=()):
 class Policy:
     """Risk guard first, then a confidence cutoff on LoRA or averaged probabilities."""
 
-    def __init__(self, threshold, risk_threshold, guard, linear=None):
+    def __init__(
+        self, threshold, risk_threshold, guard, linear=None, review_threshold=1.01
+    ):
         self.threshold = threshold
         self.risk_threshold = risk_threshold
         self.guard = guard
         self.linear = linear
+        # Above 1 this extra check never fires.
+        self.review_threshold = review_threshold
 
     def risky(self, texts):
         return self.guard.predict_proba(texts)[:, 1] >= self.risk_threshold
@@ -39,6 +45,8 @@ class Policy:
     def classify(self, text, lora):
         """Route one text that already passed the risk guard."""
         p = self.score([text], [lora])[0]
+        if p[REVIEW] >= self.review_threshold:
+            return "review", "model"
         if p.max() < self.threshold:
             return "review", "uncertain"
         return LABELS[int(p.argmax())], "model"
@@ -46,7 +54,8 @@ class Policy:
     def predict(self, texts, lora):
         p = self.score(texts, lora)
         pred = np.where(p.max(1) < self.threshold, REVIEW, p.argmax(1))
-        return np.where(self.risky(texts), REVIEW, pred)
+        veto = p[:, REVIEW] >= self.review_threshold
+        return np.where(self.risky(texts) | veto, REVIEW, pred)
 
 
 def v03(checkpoint):
@@ -69,4 +78,18 @@ def denial():
         chosen["risk_threshold"],
         guard(*zip(*guard_rows(DENIAL))),
         linear(*zip(*groups()[0] + flatten(DENIAL))),
+    )
+
+
+def recall():
+    """Policy from select_recall.py: denial() plus the recall pairs. See RISK-RECALL.md."""
+    selection = json.loads(Path(RECALL_SELECTION).read_text(encoding="utf-8"))
+    chosen = selection["candidates"][selection["chosen"]]
+    extra = [*DENIAL, *RECALL]
+    return Policy(
+        chosen["threshold"],
+        chosen["risk_threshold"],
+        guard(*zip(*guard_rows(extra))),
+        linear(*zip(*groups()[0] + flatten(extra))),
+        chosen["review_threshold"],
     )

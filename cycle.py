@@ -22,6 +22,7 @@ from followup_eval import texts as followup_texts
 from general import ITEMS, prompts
 from pairs import flatten, groups
 from policy import denial
+from recall import RECALL
 from scenarios import RISK, norm, rows
 
 BASE = "fp_sft90.pt"
@@ -69,7 +70,7 @@ def reserved():
         for f in (confirm_cases, confirm2_cases, confirm3_cases, confirm4_cases)
         for _, s, _, _ in f()
     ]
-    texts += [s for s, _ in flatten(DENIAL)]
+    texts += [s for s, _ in flatten([*DENIAL, *RECALL])]
     return set(map(norm, texts))
 
 
