@@ -3,8 +3,7 @@
 import torch
 
 from backbone import REV, Backbone
-from corpus import LABELS
-from train_v3 import risk_model
+from policy import denial
 
 
 def checkpoint():
@@ -35,13 +34,12 @@ class VllmRouter:
         self.params = SamplingParams(
             max_tokens=1, temperature=1, logprobs=6, allowed_token_ids=self.ids
         )
-        self.c = checkpoint()
-        self.guard = risk_model()
+        self.policy = denial()
 
     def route(self, s):
         if not s.strip() or len(s) > 200 or "<|" in s:
             return "review", "invalid"
-        if self.guard.predict_proba([s])[0, 1] >= self.c["risk_threshold"]:
+        if self.policy.risky([s])[0]:
             return "review", "risk"
         prompt = self.tok.apply_chat_template(
             [
@@ -62,9 +60,7 @@ class VllmRouter:
         if not all(i in result for i in self.ids):
             return "review", "missing_scores"
         p = torch.tensor([result[i].logprob for i in self.ids]).softmax(0)
-        if p.max().item() < self.c["threshold"]:
-            return "review", "uncertain"
-        return LABELS[int(p.argmax())], "model"
+        return self.policy.classify(s, p.tolist())
 
 
 if __name__ == "__main__":
