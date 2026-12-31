@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1060",
+  "torch": "2.7.0+cu126",
+  "vllm": "0.9.2",
+  "torch_replacements": true,
+  "n": 1500,
+  "matched": 1498,
+  "reasons": {
+    "risk": 914,
+    "model": 531,
+    "uncertain": 55
+  },
+  "scored_by_model": 586,
+  "max_abs_probability_delta": 0.011114805936813354,
+  "p50_ms": 0.5774000000258184,
+  "p95_ms": 156.82120200000327,
+  "errors": [
+    {
+      "text": "접속했는데 거래 내역이 한 달 치만 보여요",
+      "got": "review",
+      "reason": "uncertain",
+      "want": "transfer",
+      "probability_delta": 0.004935741424560547
+    },
+    {
+      "text": "태블릿에서도 같은 아이디로 들어갈 수 있나요",
+      "got": "review",
+      "reason": "uncertain",
+      "want": "login",
+      "probability_delta": 0.001261383295059204
+    }
+  ]
+}
